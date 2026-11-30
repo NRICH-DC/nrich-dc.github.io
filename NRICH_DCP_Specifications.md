@@ -1,4 +1,4 @@
-# N-RICH Digitisation Capabilities - Specifications
+# N-RICH Digitisation Capabilities - Formal Specifications
 
 ## Introduction
 
@@ -11,7 +11,7 @@ establish a “minimum viable set” of standards and guidelines which should al
 the construction of a federated research infrastructure.
 
 ### Audience
-This document is intended primarily for those implementing N-RICH compatible infrastructure and tools.
+This document is intended primarily for technical specialists implementing N-RICH compatible infrastructure and tools.
 
 ### Terminology
 
@@ -76,13 +76,14 @@ the documents outlined in the table below.
 
 ### Guidelines
 
-The [UNESCO Recommendation Concerning the Preservation of, and Access to,
-Documentary Heritage Incl. Digital Form
-(2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into
-considerable detail on good practice for selection processes and the
-accompanying documentation.
+The [UNESCO Recommendation Concerning the Preservation of, and Access to, Documentary Heritage Incl. Digital Form (2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into considerable detail on good practice for selection processes and the accompanying documentation.
 
 The [CARE Principles](https://www.gida-global.org/careprinciples) outline specific considerations for the treatment of indigenous (and other culturally sensitive) materials.
+
+Data Sheets and Data Envelopes are documentary formats originally aimed at more scientific datasets that are increasingly being applied to cultural data and can be used in this context.
+- [Huygens Institute's Data Envelopes](https://www.huygens.knaw.nl/en/projecten/accessing-context/)
+- [Data sheets for datasets](https://dl.acm.org/doi/10.1145/3458723)
+- [KB Netherlands Datasheets Project](https://zenodo.org/records/8375034)
 
 ## Metadata
 
