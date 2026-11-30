@@ -140,7 +140,7 @@ The [CARE Principles](https://www.gida-global.org/careprinciples) outline specif
 Data Sheets and Data Envelopes are documentary formats originally aimed at more scientific datasets that are increasingly being applied to cultural data and can be used in this context.
 - [Huygens Institute's Data Envelopes](https://www.huygens.knaw.nl/en/projecten/accessing-context/)
 - [Data sheets for datasets](https://dl.acm.org/doi/10.1145/3458723)
-- [KB Netherlands Datasheets Project] (https://zenodo.org/records/8375034)
+- [KB Netherlands Datasheets Project](https://zenodo.org/records/8375034)
   
 ## Metadata
 
