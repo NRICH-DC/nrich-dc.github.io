@@ -119,8 +119,8 @@ Transparency around how and why selection decisions have been made is essential 
 **Baseline**
 - Organisational accession documentation (almost always a policy) must be published
 - If collection or item level documents exist
-  - They must be published
-  - They must be referenced in the metadata of the objects to which they apply    
+  - They must be published unless there are legal or ethical concerns that indicate otherwise
+  - If published. they must be referenced in the metadata of the objects to which they apply    
 
 **Extended**
 - Baseline requirements plus...
@@ -209,6 +209,7 @@ Items marked with an asterisk may occur more than once in a metadata record. The
 - Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
+- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that may be useful where open licensing may not be possible or desirable.
 
 ## Imaging
 
