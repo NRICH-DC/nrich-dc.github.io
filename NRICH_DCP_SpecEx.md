@@ -15,7 +15,7 @@ a “minimum viable set” of requirements that cohere existing standards and gu
 which should allow the construction of a federated research infrastructure.
 
 This “minimum viable set” tries to balance useful interoperability and practical
-implementability for a wide range of organisation, and include extensibility 
+implementability for a wide range of organisations, and include extensibility 
 to cover expansions in scope. To avoid reinventing the wheel, existing widely 
 used approaches are chosen where possible. Many standards overlap, and where a
 choice has been made, it favours simplicity and flexibility for the pragmatic 
