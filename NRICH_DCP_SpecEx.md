@@ -133,14 +133,15 @@ Transparency around how and why selection decisions have been made is essential 
 
 ### Guidelines
 
-The [UNESCO Recommendation Concerning the Preservation of, and Access to,
-Documentary Heritage Incl. Digital Form
-(2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into
-considerable detail on good practice for selection processes and the
-accompanying documentation.
+The [UNESCO Recommendation Concerning the Preservation of, and Access to, Documentary Heritage Incl. Digital Form (2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into considerable detail on good practice for selection processes and the accompanying documentation.
 
 The [CARE Principles](https://www.gida-global.org/careprinciples) outline specific considerations for the treatment of indigenous (and other culturally sensitive) materials.
 
+Data Sheets and Data Envelopes are documentary formats originally aimed at more scientific datasets that are increasingly being applied to cultural data and can be used in this context.
+- [Huygens Institute's Data Envelopes](https://www.huygens.knaw.nl/en/projecten/accessing-context/)
+- [Data sheets for datasets](https://dl.acm.org/doi/10.1145/3458723)
+- [KB Netherlands Datasheets Project] (https://zenodo.org/records/8375034)
+  
 ## Metadata
 
 This section focuses on object metadata that is made available to researchers and the public through the N-RICH shared infrastructure. Metadata is structured rather than documentary information, and is thus more amenable to computation and automation.
