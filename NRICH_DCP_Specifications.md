@@ -94,7 +94,8 @@ and automation. Cultural heritage materials are enormously diverse so the common
 that can be used to construct generic interfaces for services such as discovery
 are somewhat limited. This specification is based on [Dublin
 Core](https://www.dublincore.org/specifications/) Elements with some additions
-from the more specific DC Terms.
+from the more specific DC Terms. However, for richer metadata, both the Europeana Data Model and LinkedArt 
+are supported. 
 
 Note that some fields specifically refer to attributes of the artefacts being digitised which are inherited by the digital assets, while others are unique to the digital assets. This distinction does not apply to born-digital materials, of course. This specification avoids making a distinction between the actual artefacts and more abstract bibliographic entities such as [Works and Manifestations](https://www.ifla.org/wp-content/uploads/2019/05/assets/cataloguing/frbr/frbr.pdf) which apply to specific types of material. Since the specification provides for linking to native metadata, this information can still be exposed and explored if required.
 
@@ -102,7 +103,7 @@ Note that some fields specifically refer to attributes of the artefacts being d
 
 - Organisations will usually keep metadata or documentation in native formats depending on their internal systems or needs. If these records are available online they MUST be linked in the metadata using *related* or *source*
 - Standardised formats, controlled vocabularies or authoritative references SHOULD be used in preference to plaintext where this is indicated in parentheses.
-- If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in preference to other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
+- If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in addition to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
 - It can be useful to see how metadata (catalogues) have changed when they are updated. Keeping historical metadata records and making them available online is OPTIONAL. 
 
 **Metadata about the artefact**
@@ -119,8 +120,7 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | dc:source (URL)<br>dcterms:references (IIIF URL)<br>dcterms:license<br>dcterms:rightsHolder (OrgID or ISNI)<br>dc:format ([MIME Type](http://www.iana.org/assignments/media-types/))<br>dc:identifier (PID, local identifiers)<br>dc:publisher ([ROR](https://ror.org/))<br>dcterms:issued ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | These MUST always be present<br><br>*source* links to originators native metadata record(s) for digital object<br><br>*references* links to IIIF manifest of digital object<br><br>*issued* is the publication date of the digital resource |
 
 ### Mappings 
-The Dublin Core fields can be mapped to equivalent fields in other interoperability standards. This specification allows for the use of the Europeana Data Model and LinkedArt as alternative publishing formats. These are more expressive models which can permit a more nuanced expression of object metadata (see OPTIONAL Event Metadata below). Whichever standards is chosen, they MUST be serialised as [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) or JSON-LD for harvesting.
-
+This specification allows for the use of the Europeana Data Model and LinkedArt as metadata publishing formats in addition to Dublin Core. These are more expressive models which can permit a more nuanced expression of object metadata (see OPTIONAL Event Metadata below). Whichever standards is chosen, they MUST be serialised as [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) or JSON-LD for harvesting. This section provides field mappings between the respective standards as well as SPECTRUM, and others.
 
 **Spectrum mapping**
 
@@ -231,6 +231,7 @@ Other useful mappings have already been published elsewhere, although they are m
 - Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
+- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that may be useful where open licensing may not be possible or desirable.
 
 ## Imaging
 
