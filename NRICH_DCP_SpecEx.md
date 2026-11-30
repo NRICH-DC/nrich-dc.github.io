@@ -1,4 +1,4 @@
-# N-RICH Digitisation Capabilities - Explanatory Notes
+# N-RICH Digitisation Capabilities - Plain Language Specification
 
 ## Introduction
 
