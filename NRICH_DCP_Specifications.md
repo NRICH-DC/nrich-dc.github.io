@@ -19,7 +19,7 @@ The key words *MUST*, *MUST NOT*, *REQUIRED*, *SHOULD*, *SHOULD NOT*,
 *RECOMMENDED*, and *OPTIONAL* in this document are to be interpreted as
 described in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119).
 
-For a more discursive expression of the standards, please see the [Explanatory Notes](NRICH_DCP_SpecEx.md)
+For a more discursive expression of the standards, please see the [Plain Language Specfications](NRICH_DCP_SpecEx.md)
 
 ### Overview
 
