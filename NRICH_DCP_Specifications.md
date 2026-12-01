@@ -106,14 +106,24 @@ Note that some fields specifically refer to attributes of the artefacts being d
 - If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in addition to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
 - It can be useful to see how metadata (catalogues) have changed when they are updated. Keeping historical metadata records and making them available online is OPTIONAL. 
 
-**Metadata about the artefact**
+**Metadata about the Physical Artefact**
 
 | **DC**  | **Notes** | 
 | :--- | :--- |
-| dc:title<br>dc:description<br>dc:type ([DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7))<br>dc:identifier<br>dc:creator<br>dc:contributor<br>dcterms:created ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | These MUST always be present<br><br>*related* links to originators native metadata record(s) for artefact<br><br>*created* is the creation date of the artefact |
-| dc:subject ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html))<br>dcterms:spatial ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html))<br>dcterms:temporal ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF)<br>dc:language* ([RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/iso639a.html))<br>dc:medium<br>dcterms:provenance (URL) | *subject* is OPTIONAL<br><br>**Maps MUST specify *spatial* coverage<br><br>Text bearing materials MUST specify *language*<br><br>*provenance* links to selection documentation where it exists at an organisational or item level: accession details or appraisal |
+| dc:title | MUST be present, plaintext |
+| dc:description | MUST be present, plaintext |
+| dc:type | MUST be present, plaintext keywords or MAY use [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
+| dc:identifier | MUST be present |
+| dc:creator | MUST be present, plaintext names or MAY use authority references such as [ISNI](https://isni.org/)/Wikipedia |
+| dc:contributor | MAY be present if required, plaintext names or MAY use authority references/Wikipedia (as with *creator*) | 
+| dcterms:created | MUST be present, MAY USE ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:subject | MUST be present, MAY use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
+| dcterms:spatial | MUST be present for maps and similar materials, MAY use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
+| dcterms:temporal | MUST be present for archival records and other materials with a temporal scope, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:language* | MUST be present for text-bearing artefacts, MAY use [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/so639a.html)) identifiers |
+| dcterms:provenance (URL) | MAY be presetn, MUST be one or more URL links to selection documentation where it exists at an organisational or item level |
 
-**Metadata about digital asset**
+**Metadata about Digital Asset**
 
 | **DC**  | **Notes** |
 | :--- | :--- |
