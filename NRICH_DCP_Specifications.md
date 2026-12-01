@@ -259,6 +259,7 @@ verify compliance, with such standards, rendering them moot.
 - Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
 - Microfilm and other monochrome materials may OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
 - Images SHOULD aim for daylight white balance (5000-6000K colour temperature)
+- Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
 - Images MUST be a minimum of 4.5 migapixels. There is no maximum although very large images may be composed of smaller images tiled/stitched together/ 
@@ -278,6 +279,9 @@ verify compliance, with such standards, rendering them moot.
 **Tiling**
 - If a single image cannot capture an object in its entirety, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be stitched together programatically.
 
+**Coverage**
+- For 2D imaging covering 3D objects, sufficient images should be captured to ensure a reasonable impression of the whole object can be conveyed.
+
 ### Guidelines
 
 These specifications are based on the National Archives’ “[Guidance on techniques for digitising documents and other materials](https://cdn.nationalarchives.gov.uk/documents/information-management/digitisation-at-the-national-archives.pdf)” which provide a good balance of detail vs practicality. The  Guidance document not only defines quality standards but provides useful guidance for a complete digitisation workflow, including handling guidance, metadata, and code recipes to create conformant [JPEG 2000](https://www.iso.org/standard/87632.html) files and validate them.
@@ -289,13 +293,14 @@ The specification leverages existing digital preservation practice and certifica
 ### Standard
 
 - Materials SHOULD be archived in a [CoreTrustSeal](https://www.coretrustseal.org/) certified repository or service.
-- Digitised material SHOULD be archived in a format that is suitable for long-term preservation. For 2D imaged materials, [TIFF](https://www.iso.org/standard/34342.html) or uncompressed JPEG2000 are acceptable formats.
+- Digitised material SHOULD be archived in a format that is suitable for long-term preservation. For 2D imaged materials, lossless formats such as [TIFF](https://www.iso.org/standard/34342.html) or uncompressed JPEG2000 are acceptable.
 - Metadata SHOULD be stored alongside image data in the native format used by the originating organisation.
 - Archiving an additional version of the metadata formatted for compliance with N-RICH is OPTIONAL.
 
 ### Guidelines
 
-The [Digital Preservation Handbook](https://www.dpconline.org/handbook) is a good introduction to digital preservation theory and practice. 
+The [Digital Preservation Handbook](https://www.dpconline.org/handbook) is a good introduction to digital preservation theory and practice.
+File formats 
 
 ## Access
 
@@ -316,7 +321,8 @@ The [Digital Preservation Handbook](https://www.dpconline.org/handbook) is a goo
 - Collection holders can OPTIONALLY harvest metadata back from the N-RICH Infrastructure via OAI-PMH to take advantage of enrichments made by researchers and other third parties, incorporating the additional information into their collection management or cataloguing systems.
 
 **Images**
-- Objects (both physical and digital) and their metadata MUST be referenceable and accessible via persistent identifiers.    - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
+- Objects (both physical and digital) and their metadata MUST be referenceable and accessible via persistent identifiers.
+  - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
 - Digitised images MUST be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
 - Digitised objects MUST be described online by a IIIF V2.1+ presentation API manifest.
 - When the URL to the IIIF manifest is invoked, it MUST return the manifest loaded into a IIIF viewer.
