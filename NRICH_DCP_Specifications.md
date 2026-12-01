@@ -46,7 +46,7 @@ are not optimal for use by the public or researchers.
 presentation systems and APIs. However, discovery and reliable referencing is
 also requirements.
 
-## Levels of Compliance
+## Compliance Levels
 
 The specification identifies 3 levels of compliance which map to RFC 2119 terminology as detailed below.
 
