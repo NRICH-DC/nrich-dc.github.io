@@ -1,17 +1,17 @@
-# N-RICH Digitisation Capabilities - Specifications
+# N-RICH Digitisation Capabilities - Formal Specifications<a href=top />
 
 ## Introduction
 
-These standards and guidelines are the outcome of the N-RICH Digitisation
+These specifications are the outcome of the N-RICH Digitisation
 Capabilities Pilot and target cultural heritage digitisation resulting in 2D
 image artefacts and the associated metadata. Taking inspiration from the IMPULSE
-Consortium’s  [Deliverable D3.4: Guidelines on simplification of metadata based
-on open standards](https://zenodo.org/records/18301994), the objective is to
-establish a “minimum viable set” of standards and guidelines which should allow
-the construction of a federated research infrastructure.
+Consortium’s [Deliverable D3.4: Guidelines on simplification of metadata based
+on open standards](https://zenodo.org/records/18301994), the objective is to establish
+a “minimum viable set” of requirements that cohere existing standards and guidelines 
+which should allow the construction of a federated research infrastructure.
 
 ### Audience
-This document is intended primarily for those implementing N-RICH compatible infrastructure and tools.
+This document is intended primarily for technical specialists implementing N-RICH compatible infrastructure and tools.
 
 ### Terminology
 
@@ -19,7 +19,7 @@ The key words *MUST*, *MUST NOT*, *REQUIRED*, *SHOULD*, *SHOULD NOT*,
 *RECOMMENDED*, and *OPTIONAL* in this document are to be interpreted as
 described in [RFC 2119](https://datatracker.ietf.org/doc/html/rfc2119).
 
-For a more discursive expression of the standards, please see the [Explanatory Notes](NRICH_DCP_SpecEx.md)
+For a more discursive expression of the standards, please see the [Plain Language Specifications](NRICH_DCP_SpecEx.md)
 
 ### Overview
 
@@ -64,25 +64,26 @@ Transparency around how and why selections decisions have been made is essential
 so that the researchers and the public can understand gap between what is
 available and what exists (or exist*ed*). This information is made available in
 the documents outlined in the table below. 
-- When a document exists, it MUST be made available online.
-- When collection or item level documentation exists, it MUST be linked in the *provenance* metadata for the objects to which they apply.
+- When a document exists, it MUST be made available online unless there are legal or ethical concerns that indicate otherwise.
+- When published collection or item level documentation exists, it MUST be linked in the *provenance* metadata for the objects to which they apply.
 - When CARE (see below) considerations apply, they MUST be covered in an appropriate item or collection level appraisal document.
 
 | Document  | Requirements |
 | ----- | ----- |
-| Collection/Accession Policy<br> – why and how collections and/or items are acquired | MUST be published at organisation level<br>SHOULD be published at a collection level<br>OPTIONAL at item level (for special acquisitions) |
-| Digitisation Policy<br> – why and how material is selected for digitisation | SHOULD be published at organisation level<br>SHOULD be published at a collection/project level<br>OPTIONAL at item level (for special acquisitions) |
+| Collection/Accession Documentation<br> – why and how collections and/or items are acquired | MUST be published at organisation level<br>SHOULD be published at a collection level<br>OPTIONAL at item level (for special acquisitions) |
+| Digitisation Documentation<br> – why material is selected for digitisation and how it is digitised | SHOULD be published at organisation level<br>SHOULD be published at a collection/project level<br>OPTIONAL at item level (for special acquisitions) |
 | Appraisal/Evaluation Document<br> - why is an item/collection considered culturally significant, at risk and/or unique | OPTIONAL at a collection level<br>OPTIONAL at item level (for special acquisitions) |
 
 ### Guidelines
 
-The [UNESCO Recommendation Concerning the Preservation of, and Access to,
-Documentary Heritage Incl. Digital Form
-(2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into
-considerable detail on good practice for selection processes and the
-accompanying documentation.
+The [UNESCO Recommendation Concerning the Preservation of, and Access to, Documentary Heritage Incl. Digital Form (2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into considerable detail on good practice for selection processes and the accompanying documentation.
 
 The [CARE Principles](https://www.gida-global.org/careprinciples) outline specific considerations for the treatment of indigenous (and other culturally sensitive) materials.
+
+Data Sheets and Data Envelopes are documentary formats originally aimed at more scientific datasets that are increasingly being applied to cultural data and can be used in this context.
+- [Huygens Institute's Data Envelopes](https://www.huygens.knaw.nl/en/projecten/accessing-context/)
+- [Data sheets for datasets](https://dl.acm.org/doi/10.1145/3458723)
+- [KB Netherlands Datasheets Project](https://zenodo.org/records/8375034)
 
 ## Metadata
 
@@ -93,7 +94,8 @@ and automation. Cultural heritage materials are enormously diverse so the common
 that can be used to construct generic interfaces for services such as discovery
 are somewhat limited. This specification is based on [Dublin
 Core](https://www.dublincore.org/specifications/) Elements with some additions
-from the more specific DC Terms.
+from the more specific DC Terms. However, for richer metadata, both the Europeana Data Model and LinkedArt 
+are supported. 
 
 Note that some fields specifically refer to attributes of the artefacts being digitised which are inherited by the digital assets, while others are unique to the digital assets. This distinction does not apply to born-digital materials, of course. This specification avoids making a distinction between the actual artefacts and more abstract bibliographic entities such as [Works and Manifestations](https://www.ifla.org/wp-content/uploads/2019/05/assets/cataloguing/frbr/frbr.pdf) which apply to specific types of material. Since the specification provides for linking to native metadata, this information can still be exposed and explored if required.
 
@@ -101,25 +103,42 @@ Note that some fields specifically refer to attributes of the artefacts being d
 
 - Organisations will usually keep metadata or documentation in native formats depending on their internal systems or needs. If these records are available online they MUST be linked in the metadata using *related* or *source*
 - Standardised formats, controlled vocabularies or authoritative references SHOULD be used in preference to plaintext where this is indicated in parentheses.
-- If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in preference to other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
-- It can be useful to see how metadata (catalogues) have changed when they are updated. Keeping historical metadata records and making them available online is OPTIONAL. 
+- If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in addition to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
+- It can be useful to see how metadata (catalogues) have changed when they are updated. Keeping historical metadata records and making them available online is OPTIONAL.
+- Items marked with an asterisk may occur more than once in a metadata record. 
 
-**Metadata about the artefact**
+**Metadata about the Physical Artefact**
 
 | **DC**  | **Notes** | 
 | :--- | :--- |
-| dc:title<br>dc:description<br>dc:type ([DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7))<br>dc:identifier<br>dc:creator<br>dc:contributor<br>dcterms:created ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | These MUST always be present<br><br>*related* links to originators native metadata record(s) for artefact<br><br>*created* is the creation date of the artefact |
-| dc:subject ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html))<br>dcterms:spatial ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html))<br>dcterms:temporal ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF)<br>dc:language* ([RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/iso639a.html))<br>dc:medium<br>dcterms:provenance (URL) | *subject* is OPTIONAL<br><br>**Maps MUST specify *spatial* coverage<br><br>Text bearing materials MUST specify *language*<br><br>*provenance* links to selection documentation where it exists at an organisational or item level: accession details or appraisal |
+| dc:title | MUST be present, plaintext |
+| dc:description | MUST be present, plaintext |
+| dc:type* | MUST be present, plaintext keywords or MAY use [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
+| dc:identifier | MUST be present |
+| dc:creator* | MUST be present, plaintext names or MAY use authority references such as [ISNI](https://isni.org/)/Wikipedia |
+| dc:contributor* | MAY be present if required, plaintext names or MAY use authority references/Wikipedia (as with *creator*) | 
+| dcterms:created | MUST be present, MAY USE ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:subject* | MUST be present, MAY use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
+| dcterms:spatial | MUST be present for maps and similar materials, MAY use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
+| dcterms:temporal | MUST be present for archival records and other materials with a temporal scope, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:language* | MUST be present for text-bearing artefacts, MAY use [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/so639a.html)) identifiers |
+| dcterms:provenance* | MAY be present, MUST be one or more URL links to selection documentation where it exists at an organisational or item level |
 
-**Metadata about digital asset**
+**Metadata about Digital Asset**
 
 | **DC**  | **Notes** |
 | :--- | :--- |
-| dc:source (URL)<br>dcterms:references (IIIF URL)<br>dcterms:license<br>dcterms:rightsHolder (OrgID or ISNI)<br>dc:format ([MIME Type](http://www.iana.org/assignments/media-types/))<br>dc:identifier (PID, local identifiers)<br>dc:publisher ([ROR](https://ror.org/))<br>dcterms:issued ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | These MUST always be present<br><br>*source* links to originators native metadata record(s) for digital object<br><br>*references* links to IIIF manifest of digital object<br><br>*issued* is the publication date of the digital resource |
+| dc:source* | MUST be present, provided a relevant record exists online. MUST be a URL link to the original native metadata record for the digital asset, or, if not available, the physical artefact |
+| dcterms:references* | MUST be present, provided the digital asset exists online. MUST be a URL referencing a IIIF manifest |
+| dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy |
+| dcterms:rightsHolder | MUST be present, MAY use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
+| dc:format | MUST be present, provided the digital asset is available online, and MAY use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
+| dc:identifier* | MUST be present and include at least one persistent identifier |
+| dc:publisher | MUST be present, MAY use [ROR](https://ror.org/) |
+| dcterms:issued | MUST be present, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | 
 
 ### Mappings 
-The Dublin Core fields can be mapped to equivalent fields in other interoperability standards. This specification allows for the use of the Europeana Data Model and LinkedArt as alternative publishing formats. These are more expressive models which can permit a more nuanced expression of object metadata (see OPTIONAL Event Metadata below). Whichever standards is chosen, they MUST be serialised as [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) or JSON-LD for harvesting.
-
+This specification allows for the use of the Europeana Data Model and LinkedArt as metadata publishing formats in addition to Dublin Core. These are more expressive models which can permit a more nuanced expression of object metadata (see OPTIONAL Event Metadata below). Whichever standards is chosen, they MUST be serialised as [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) or JSON-LD for harvesting. This section provides field mappings between the respective standards as well as SPECTRUM, and others.
 
 **Spectrum mapping**
 
@@ -145,7 +164,6 @@ The Dublin Core fields can be mapped to equivalent fields in other interoperabi
 | Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | [Associated place](https://collectionstrust.org.uk/resource/associated-place/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to place. |
 | Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | [Associated date](https://collectionstrust.org.uk/resource/associated-date/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to the date / period. |
 | Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | [Content - language](https://collectionstrust.org.uk/resource/content-language/) | This is quite specific for printed material, so doesn’t sit very clearly within Spectrum but it can be done via content-language. |
-| Extended | Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | [Material](https://collectionstrust.org.uk/resource/material/) |  |
 
 **LinkedArt Mapping**
 
@@ -171,7 +189,6 @@ The Dublin Core fields can be mapped to equivalent fields in other interoperabi
 | Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | Produced_by<br>- Type:<br> - Took_place_at | Type can be used to define to relationship to the spatial |
 | Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | Produced_by<br>- Type:<br> - timespan | Type can be used to define to relationship to the temporal |
 | Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | Type: “LinguisticObject”<br>- Classified_as<br>  - Language |  |
-| Extended | Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | Made_of<br>- Type: “Material”<br>- Label: | The actual material is recorded in label |
 
 **Europeana Data Model Mapping**
 
@@ -197,7 +214,6 @@ The Dublin Core fields can be mapped to equivalent fields in other interoperabi
 | Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | edm:ProvidedCHO<br>- dcterms:spatial |  |
 | Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | edm:ProvidedCHO<br>- dcterms:temporal |  |
 | Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | edm:ProvidedCHO<br>- dc:language |  |
-| Extended | Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | edm:ProvidedCHO<br>- dc:format |  |
 
 Note: for the EDM to connect the artefact and digital asset metadata, an aggregation class is needed with the following set of propertie
 
@@ -230,6 +246,7 @@ Other useful mappings have already been published elsewhere, although they are m
 - Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
+- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that may be useful where open licensing may not be possible or desirable.
 
 ## Imaging
 
@@ -242,6 +259,7 @@ verify compliance, with such standards, rendering them moot.
 - Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
 - Microfilm and other monochrome materials may OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
 - Images SHOULD aim for daylight white balance (5000-6000K colour temperature)
+- Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
 - Images MUST be a minimum of 4.5 migapixels. There is no maximum although very large images may be composed of smaller images tiled/stitched together/ 
@@ -261,6 +279,9 @@ verify compliance, with such standards, rendering them moot.
 **Tiling**
 - If a single image cannot capture an object in its entirety, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be stitched together programatically.
 
+**Coverage**
+- For 2D imaging covering 3D objects, sufficient images should be captured to ensure a reasonable impression of the whole object can be conveyed.
+
 ### Guidelines
 
 These specifications are based on the National Archives’ “[Guidance on techniques for digitising documents and other materials](https://cdn.nationalarchives.gov.uk/documents/information-management/digitisation-at-the-national-archives.pdf)” which provide a good balance of detail vs practicality. The  Guidance document not only defines quality standards but provides useful guidance for a complete digitisation workflow, including handling guidance, metadata, and code recipes to create conformant [JPEG 2000](https://www.iso.org/standard/87632.html) files and validate them.
@@ -272,13 +293,14 @@ The specification leverages existing digital preservation practice and certifica
 ### Standard
 
 - Materials SHOULD be archived in a [CoreTrustSeal](https://www.coretrustseal.org/) certified repository or service.
-- Digitised material SHOULD be archived in a format that is suitable for long-term preservation. For 2D imaged materials, [TIFF](https://www.iso.org/standard/34342.html) or uncompressed JPEG2000 are acceptable formats.
+- Digitised material SHOULD be archived in a format that is suitable for long-term preservation. For 2D imaged materials, lossless formats such as [TIFF](https://www.iso.org/standard/34342.html) or uncompressed JPEG2000 are acceptable.
 - Metadata SHOULD be stored alongside image data in the native format used by the originating organisation.
 - Archiving an additional version of the metadata formatted for compliance with N-RICH is OPTIONAL.
 
 ### Guidelines
 
-The [Digital Preservation Handbook](https://www.dpconline.org/handbook) is a good introduction to digital preservation theory and practice. 
+The [Digital Preservation Handbook](https://www.dpconline.org/handbook) is a good introduction to digital preservation theory and practice.
+File formats 
 
 ## Access
 
@@ -299,7 +321,8 @@ The [Digital Preservation Handbook](https://www.dpconline.org/handbook) is a goo
 - Collection holders can OPTIONALLY harvest metadata back from the N-RICH Infrastructure via OAI-PMH to take advantage of enrichments made by researchers and other third parties, incorporating the additional information into their collection management or cataloguing systems.
 
 **Images**
-- Objects (both physical and digital) and their metadata MUST be referenceable and accessible via persistent identifiers.    - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
+- Objects (both physical and digital) and their metadata MUST be referenceable and accessible via persistent identifiers.
+  - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
 - Digitised images MUST be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
 - Digitised objects MUST be described online by a IIIF V2.1+ presentation API manifest.
 - When the URL to the IIIF manifest is invoked, it MUST return the manifest loaded into a IIIF viewer.

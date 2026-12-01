@@ -1,4 +1,4 @@
-# N-RICH Digitisation Capabilities - Explanatory Notes
+# N-RICH Digitisation Capabilities - Plain Language Specifications
 
 ## Introduction
 
@@ -6,16 +6,16 @@ This document provides a discursive overview of the specifications. It includes
 more explanatory details than the formal specification, providing the reasoning 
 behind decisions made in drafting the specifications.   
 
-These standards and guidelines are the outcome of the N-RICH Digitisation
+These specifications are the outcome of the N-RICH Digitisation
 Capabilities Pilot and target cultural heritage digitisation resulting in 2D
 image artefacts and the associated metadata. Taking inspiration from the IMPULSE
-Consortium’s  [Deliverable D3.4: Guidelines on simplification of metadata based
-on open standards](https://zenodo.org/records/18301994), the objective is to
-establish a “minimum viable set” of standards and guidelines which should allow
-the construction of a federated research infrastructure.
+Consortium’s [Deliverable D3.4: Guidelines on simplification of metadata based
+on open standards](https://zenodo.org/records/18301994), the objective is to establish
+a “minimum viable set” of requirements that cohere existing standards and guidelines 
+which should allow the construction of a federated research infrastructure.
 
 This “minimum viable set” tries to balance useful interoperability and practical
-implementability for a wide range of organisation, and include extensibility 
+implementability for a wide range of organisations, and include extensibility 
 to cover expansions in scope. To avoid reinventing the wheel, existing widely 
 used approaches are chosen where possible. Many standards overlap, and where a
 choice has been made, it favours simplicity and flexibility for the pragmatic 
@@ -40,9 +40,9 @@ These recommendations will follow the conceptual digitisation workflow below.
 - **Preservation** concerns the long-term availability of the digitised object (to avoid having to re-digitise). Often file formats suitable for preservation are not optimal for use by the public or researchers.
 - **Access** needs to consider both human and machine consumption which requires both presentation systems and APIs. However, discovery and reliable referencing is also requirements.
 
-## Levels of Compliance
+## Compliance Levels
 
-The specification identifies 3 levels of compliance:
+The specification identifies 3 compliance levels:
 
 | Level | Description |
 | ----- | ----- |
@@ -104,7 +104,14 @@ The [CARE Principles](https://www.gida-global.org/careprinciples) outline specif
 **Ethics**
 - Indigenous Peoples’ rights and wellbeing should be the primary concern at all stages of the data life cycle and across the data ecosystem.
 
-The CARE Principles come to the fore when making selection decisions and through the crafting of metadata that reflects indigenous concerns. When CARE considerations are a factor, these must be addressed in an object or collection level appraisal of the item and released as part of the object metadata. The use of Wikidata to map between indigenous and conventional representations of place, events and peoples can also be useful in this context.   
+The CARE Principles come to the fore when making selection decisions and through the crafting of metadata that reflects indigenous concerns. When CARE considerations are a factor, these must be addressed in an object or collection level appraisal of the item and released as part of the object metadata. The use of Wikidata to map between indigenous and conventional representations of place, events and peoples can also be useful in this context.
+
+## Paradata
+
+Paradata refers to information describing the process whereby data comes into existence and arrives at its current state. In this case it can refer to the provenance of physical artefacts, digital assets or metadata records. The specification provides several mechanisms for capturing this information:
+- For documentary paradata, this information can be included in the various documents related to the selection phase. The *data sheet* or *data envelope* approaches described in the guidelines are particularly suited to this sort of information.
+- Technical paradata related specifically to imaging is automtaically included in the EXIF metadata that is part of the TIFF and JPEG2000 standards recommended for image file formats.
+- Structured paradata can be expressed using the Event/Activity mechanism that are part of the EDM and LinkedArt metadata standards.         
 
 ## Selection
 
@@ -119,8 +126,8 @@ Transparency around how and why selection decisions have been made is essential 
 **Baseline**
 - Organisational accession documentation (almost always a policy) must be published
 - If collection or item level documents exist
-  - They must be published
-  - They must be referenced in the metadata of the objects to which they apply    
+  - They must be published unless there are legal or ethical concerns that indicate otherwise
+  - If published. they must be referenced in the metadata of the objects to which they apply    
 
 **Extended**
 - Baseline requirements plus...
@@ -133,14 +140,15 @@ Transparency around how and why selection decisions have been made is essential 
 
 ### Guidelines
 
-The [UNESCO Recommendation Concerning the Preservation of, and Access to,
-Documentary Heritage Incl. Digital Form
-(2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into
-considerable detail on good practice for selection processes and the
-accompanying documentation.
+The [UNESCO Recommendation Concerning the Preservation of, and Access to, Documentary Heritage Incl. Digital Form (2015)](https://unesdoc.unesco.org/ark:/48223/pf0000244675.page=5) goes into considerable detail on good practice for selection processes and the accompanying documentation.
 
 The [CARE Principles](https://www.gida-global.org/careprinciples) outline specific considerations for the treatment of indigenous (and other culturally sensitive) materials.
 
+Data Sheets and Data Envelopes are documentary formats originally aimed at more scientific datasets that are increasingly being applied to cultural data and can be used in this context.
+- [Huygens Institute's Data Envelopes](https://www.huygens.knaw.nl/en/projecten/accessing-context/)
+- [Data sheets for datasets](https://dl.acm.org/doi/10.1145/3458723)
+- [KB Netherlands Datasheets Project](https://zenodo.org/records/8375034)
+  
 ## Metadata
 
 This section focuses on object metadata that is made available to researchers and the public through the N-RICH shared infrastructure. Metadata is structured rather than documentary information, and is thus more amenable to computation and automation.
@@ -149,47 +157,52 @@ Organisations will usually keep metadata or documentation in native formats depe
 
 This specification avoids making a distinction between the physical object and more abstract bibliographic entities such as [Works and Manifestations](https://www.ifla.org/wp-content/uploads/2019/05/assets/cataloguing/frbr/frbr.pdf) which apply to specific types of material. If required, the ability to link to more detailed metadata allows these types of relationships to be exposed.
 
-Cultural heritage materials are enormously diverse so the common attributes that can be used to construct generic interfaces for services such as discovery is somewhat limited. The baseline specification is based on [Dublin Core](https://www.dublincore.org/specifications/) Elements with some additions from the more specific DC Terms.  Note that some fields specifically refer to attributes of the physical object being digitised which are inherited by the digital object, while others are unique to the digital object.
+Cultural heritage materials are enormously diverse so the common attributes that can be used to construct generic interfaces for services such as discovery is somewhat limited. The baseline specification is based on [Dublin Core](https://www.dublincore.org/specifications/) Elements with some additions from the more specific DC Terms. In practice, the specification allows metadata to be expressed in one of three formats: Dublin Core, Europeana Data Model (EDM) and LinkedArt to give collection holders flexibility when publishing their data. Note that some fields specifically refer to attributes of the physical object being digitised which are inherited by the digital object, while others are unique to the digital object. 
 
 It is expected that organisations will be able to capture *baseline* and *extended* metadata within the systems and schemas that they already use, albeit with changes to metadata creation practices. 
 - *baseline* metadata focuses on ensuring that the required data exists but is not concerned with formats 
-- *extended* metadata imposes format and authority constraints on metadata to improve the compute-readiness of records. Conversion from free form *baseline* records to *extended* records is a potential opportunity for AI or other authomated approaches.  
-- *aspirational* metadata seeks a richer, more narrative approach to object metadata and a more interactive relationship between collection holders and researchers. The [Access](NRICH_DCP_SpecEx.md?id=access) part of the specification identifies a bi-drectional flow of information between the two parties. 
+- *extended* metadata imposes format and authority constraints on metadata to improve the compute-readiness of records. Conversion from free form *baseline* records to *extended* records is a potential opportunity for AI or other automated approaches.  
+- *aspirational* metadata seeks a richer, more narrative approach to object metadata and a more interactive relationship between collection holders and researchers. The [Access](NRICH_DCP_SpecEx.md?id=access) part of the specification identifies a bidrectional flow of information between the two parties. 
 
 ### Standard
 
-Items marked with an asterisk may occur more than once in a metadata record. The specification allows metadata to be expressed in one of three formats: Dublin Core, Europeana Data Model (EDM) and LinkedArt to give collection holders flexibility when publishing their data. Each of the three formats are expressible as [Linked-Data](https://www.w3.org/DesignIssues/LinkedData) which allows data from multiple sources to be integrated into complex "knowledge graphs" that open the way to a variety of discovery, navigation and analytical approaches. *Baseline* and *extended* requirements can be accommodated within all three formats but *aspirational* requirements make use of advanced event-based features that only EDM and LinkedArt support. Since the specification addresses digitised materials, there is a distinction between metadata relating to the physical objects and its digital surrogate, which would obviously not apply to a born-digital object.    
+Items marked with an asterisk may occur more than once in a metadata record. The specification allows metadata to be expressed in one of three formats: Dublin Core, Europeana Data Model (EDM) and LinkedArt. Each of the three formats are expressible as [Linked-Data](https://www.w3.org/DesignIssues/LinkedData) which allows data from multiple sources to be integrated into complex "knowledge graphs" that open the way to a variety of discovery, navigation and analytical approaches. *Baseline* and *extended* requirements can be accommodated within all three formats but *aspirational* requirements make use of advanced event-based features that only EDM and LinkedArt support. Since the specification addresses digitised materials, there is a distinction between metadata relating to the physical objects and its digital surrogate, which would obviously not apply to a born-digital object.
+
+Provided records confirm to one of the compliance levels, contributors are encouraged to provide as much metadata as possible, including completing parts of the standards referenced in this specification even if they are not explicitly mentioned. Existing systems are thus free to export compliant records without needing to filter out any additional material.  
 
 **Baseline**
-- Required metadata about the Physical Object
+- Required metadata about the Physical Artefact
   - *title*: Short text identifying the object as uniquely as possible 
   - *description*: Longer more descriptive text
   - *type*: an indication of the type of physical object being described (e.g. statue), may include material or medium information
   - *creator\**: name of person, group or organisation who created the object ("anonymous" or "unknown" are acceptable values)
   - *contributor\**: name of person, group or organisation who contributed indirectly to the creation of the object. May be omitted if not relevant. 
-  - *created*: the date that the object was created, expressing any uncertainty 
-  - *spatial coverage*: geographical area to which the object refers (only required for maps or similar objects) 
+  - *created*: the date that the object was created, expressing any uncertainty
+  - *subject\**: One or more keywords which describe what the object is about 
+  - *spatial coverage*: geographical area to which the artefact refers (only required for maps or similar objects)
+  - *temporal coverage*: time period to which an artefact refers (only required for materials such as archival records for which it makes sense) 
   - *language\**: languages and/or scripts used (only required for text-bearing objects) 
-- Required metadata about the Digital Object
-  - *source\**: URL links to native metadata record(s) for digital object, if they exist. May also link to digitisation documentation if it exists.
+- Required metadata about the Digital Asset
+  - *source\**: URL links to native metadata record(s) for digital asset, if they exist. If not, the a link to the record for the physical artefact may be used. 
   - *references\**: URL link(s) to digitised object(s) if available
   - *license\**: license for the digitised object and its associated metadata record, which must be compliant with UKRI research data policy as described above
-  - *rights holder*: name of the owner of the rights to the digitised object
+  - *rights holder*: name of the owner of the rights to the digital asset
   - *format*: description of file format of the digitised object
-  - *identifer\**: one or more persistent identifiers for the object, and any local identifiers  
-  - *publisher*: name of the organisation originally publishing the metadata record and digitised object
-  - *issued*: date that the metadata record and digtised object were published
+  - *identifer\**: one or more persistent identifiers for the digital asset, and any local identifiers  
+  - *publisher*: name of the organisation originally publishing the metadata record and digital asset
+  - *issued*: date that the metadata record and digtised object were last updated
 
 **Extended**
 - Baseline requirements plus the following qualifications...
-- Required metadata about the Physical Object
+- Required metadata about the Physical Artefact
   - *creator\**: must reference a recognised identity resource such as a Wikidata URL (as mentioned above) or an [ISNI](https://isni.org/) reference URL  
   - *contributor\**: as with *creator*
   - *created*: must use [ISO8601](https://www.iso.org/standard/70908.html) standard date format but can use Extended Date-Time Format (EDTF) to express uncertainty
+  - *subject\**: must contain items drawn from a controlled vocabulary such as [LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/) which describes what the object is about
   - *spatial coverage*: must use one of [ISO 6709](https://en.wikipedia.org/wiki/ISO_6709) (geospatial coordinates), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity.
   - *language\**: must use one of [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/iso639a.html) language identifers
-  - *provenance\**: URL link to selection documentation, this may include accession details and appraisal documentation. 
-- Required metadata about the Digital Object
+  - *provenance\**: URL link to selection documentation, this may include multiple documents covering accession, digitisation and/or appraisal  
+- Required metadata about the Digital Asset
   -  *rights holder*: as with *creator*
   -  *format*: must use [MIME Type](http://www.iana.org/assignments/media-types/)
   -  *publisher*: must use [Research ORganisation](https://ror.org/) identifier 
@@ -197,17 +210,22 @@ Items marked with an asterisk may occur more than once in a metadata record. The
 
 **Aspirational**
 - Extended requirements plus...
-- *subject\**: One or more items drawn from a controlled vocabulary such as [LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html) which describes what the object is about
 - Previous version of metadata records should continue to be made available (although not necessarily in N-RICH), so researchers can understand how descriptions have changed over time
 - Rich contextual and provenance metadata. Both EDM and LinkedArt support an event based approach to metadata (LinkedArt uses the term "Activity"). An event is typically located at a particular time and place, involves one or more agents (the people, places, organisations involved in the event) and results in a change to the object involved. The change may be terms of meaning, understanding or cultural relevance as much as anything physical. This mechanism allows the capture of complex narratives around digital objects.
 - Event/activity details concerning people, organisations, places and time must conform to the same standards as other metadata.   
 
+### Mappings
+
+The [Formal Specifications](https://github.com/NRICH-DC/nrich-dc.github.io/blob/neilsjefferies-patch-1/NRICH_DCP_Specifications.md?id=top) provide detailed mappings showing how these these metadata requirements can be met using Dublin Core, EDM and LinkedArt metadata formats. It also includes additional mappings for other common standards such as SPECTRUM, MARC and ISAD(G). 
+
 ### Guidelines
 
+-If a Wikidata entry exists for a person, organisation or place it should be used *in addition* to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
 - Some objects might only be described at an aggregate level (e.g. boxes of material). This can be readily accommodated since a record can link to multiple digitised objects (*references*).
 - Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
+- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that may be useful where open licensing may not be possible or desirable.
 
 ## Imaging
 

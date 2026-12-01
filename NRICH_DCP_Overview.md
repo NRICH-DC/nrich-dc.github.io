@@ -44,12 +44,14 @@ outlines the guiding principles used to design this specification. In particular
 it considers the drivers and disincentives to adoption and how these impact the 
 final design.   
 
-**Explanatory Notes** Provides a discursive, verbal description of the 
+**Plain Language Specification** Provides a discursive, verbal description of the 
 specification along with details about why certain design decisions were made.
 
-**Specification** A formal version of the specification using language 
-compatible with W3C standards. It references many existing standards and 
-guidelines and only describes in detail the additions or qualifications that 
+**Formal Specification** A formal version of the specification using language 
+compatible with W3C standards. It is aimed at developers implementing the specifications.
+
+The specifications reference many existing standards and guidelines rather than 
+defining anything new. They only describe in detail the qualifications that 
 are needed by N-RICH.
 
 ## Further Development
@@ -62,7 +64,13 @@ sufficiently flexible and extensible to accommodate them.
 
 The [IIIF Presentation API V4.0](https://iiif.io/api/presentation/4.0/) adds 
 support for a variety of 3D and time-based media (video and audio) formats so
-the specification can support additional forms of digitisation.
+the specification can support additional forms of digitisation. However, generally applicable 
+standards and guidelines for digitising physical materials into these newer formats 
+have not yet been established. There is scope to establish best practice leveraging 
+work done at an organisational or collection level by N-RICH partners. 
 
-EDM and LinkedArt have good support for event-based metadata that can be used 
-to support performance-based and other intangible cultural heritage.   
+[The Europeana Data Model (EDM)](https://europeana.atlassian.net/wiki/spaces/EF/pages/4128407553/Index+of+EDM+documentation) 
+and [LinkedArt](https://linked.art/) have good support for event-based metadata that can be used to support 
+performance-based and other intangible cultural heritage.
+
+In the longer term, [the Coalition for Content Provenance and Authenticity](https://c2pa.org/) are developing standards that, if widely adopted, could largely automate the recording of media-based workflows and enable end-to-end provenance for some classes of digital materials.
