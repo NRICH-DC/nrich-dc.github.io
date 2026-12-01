@@ -104,7 +104,14 @@ The [CARE Principles](https://www.gida-global.org/careprinciples) outline specif
 **Ethics**
 - Indigenous Peoples’ rights and wellbeing should be the primary concern at all stages of the data life cycle and across the data ecosystem.
 
-The CARE Principles come to the fore when making selection decisions and through the crafting of metadata that reflects indigenous concerns. When CARE considerations are a factor, these must be addressed in an object or collection level appraisal of the item and released as part of the object metadata. The use of Wikidata to map between indigenous and conventional representations of place, events and peoples can also be useful in this context.   
+The CARE Principles come to the fore when making selection decisions and through the crafting of metadata that reflects indigenous concerns. When CARE considerations are a factor, these must be addressed in an object or collection level appraisal of the item and released as part of the object metadata. The use of Wikidata to map between indigenous and conventional representations of place, events and peoples can also be useful in this context.
+
+## Paradata
+
+Paradata refers to information describing the process whereby data comes into existence and arrives at its current state. In this case it can refer to the provenance of physical artefacts, digital assets or metadata records. The specification provides several mechanisms for capturing this information:
+- For documentary paradata, this information can be included in the various documents related to the selection phase. The *data sheet* or *data envelope* approaches described in the guidelines are particularly suited to this sort of information.
+- Technical paradata related specifically to imaging is automtaically included in the EXIF metadata that is part of the TIFF and JPEG2000 standards recommended for image file formats.
+- Structured paradata can be expressed using the Event/Activity mechanism that are part of the EDM and LinkedArt metadata standards.         
 
 ## Selection
 
