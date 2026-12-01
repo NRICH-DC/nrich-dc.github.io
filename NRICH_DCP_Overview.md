@@ -71,4 +71,6 @@ work done at an organisational or collection level by N-RICH partners.
 
 [The Europeana Data Model (EDM)](https://europeana.atlassian.net/wiki/spaces/EF/pages/4128407553/Index+of+EDM+documentation) 
 and [LinkedArt](https://linked.art/) have good support for event-based metadata that can be used to support 
-performance-based and other intangible cultural heritage.   
+performance-based and other intangible cultural heritage.
+
+In the longer term, [the Coalition for Content Provenance and Authenticity](https://c2pa.org/) are developing standards that, if widely adopted, could largely automate the recording of media-based workflows and enable end-to-end provenance for some classes of digital materials.
