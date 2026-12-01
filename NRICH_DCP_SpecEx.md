@@ -40,9 +40,9 @@ These recommendations will follow the conceptual digitisation workflow below.
 - **Preservation** concerns the long-term availability of the digitised object (to avoid having to re-digitise). Often file formats suitable for preservation are not optimal for use by the public or researchers.
 - **Access** needs to consider both human and machine consumption which requires both presentation systems and APIs. However, discovery and reliable referencing is also requirements.
 
-## Levels of Compliance
+## Compliance Levels
 
-The specification identifies 3 levels of compliance:
+The specification identifies 3 compliance levels:
 
 | Level | Description |
 | ----- | ----- |
@@ -159,38 +159,43 @@ It is expected that organisations will be able to capture *baseline* and *extend
 
 ### Standard
 
-Items marked with an asterisk may occur more than once in a metadata record. The specification allows metadata to be expressed in one of three formats: Dublin Core, Europeana Data Model (EDM) and LinkedArt. Each of the three formats are expressible as [Linked-Data](https://www.w3.org/DesignIssues/LinkedData) which allows data from multiple sources to be integrated into complex "knowledge graphs" that open the way to a variety of discovery, navigation and analytical approaches. *Baseline* and *extended* requirements can be accommodated within all three formats but *aspirational* requirements make use of advanced event-based features that only EDM and LinkedArt support. Since the specification addresses digitised materials, there is a distinction between metadata relating to the physical objects and its digital surrogate, which would obviously not apply to a born-digital object.    
+Items marked with an asterisk may occur more than once in a metadata record. The specification allows metadata to be expressed in one of three formats: Dublin Core, Europeana Data Model (EDM) and LinkedArt. Each of the three formats are expressible as [Linked-Data](https://www.w3.org/DesignIssues/LinkedData) which allows data from multiple sources to be integrated into complex "knowledge graphs" that open the way to a variety of discovery, navigation and analytical approaches. *Baseline* and *extended* requirements can be accommodated within all three formats but *aspirational* requirements make use of advanced event-based features that only EDM and LinkedArt support. Since the specification addresses digitised materials, there is a distinction between metadata relating to the physical objects and its digital surrogate, which would obviously not apply to a born-digital object.
+
+Provided records confirm to one of the compliance levels, contributors are encouraged to provide as much metadata as possible, including completing parts of the standards referenced in this specification even if they are not explicitly mentioned. Existing systems are thus free to export compliant records without needing to filter out any additional material.  
 
 **Baseline**
-- Required metadata about the Physical Object
+- Required metadata about the Physical Artefact
   - *title*: Short text identifying the object as uniquely as possible 
   - *description*: Longer more descriptive text
   - *type*: an indication of the type of physical object being described (e.g. statue), may include material or medium information
   - *creator\**: name of person, group or organisation who created the object ("anonymous" or "unknown" are acceptable values)
   - *contributor\**: name of person, group or organisation who contributed indirectly to the creation of the object. May be omitted if not relevant. 
-  - *created*: the date that the object was created, expressing any uncertainty 
-  - *spatial coverage*: geographical area to which the object refers (only required for maps or similar objects) 
+  - *created*: the date that the object was created, expressing any uncertainty
+  - *subject\**: One or more keywords which describe what the object is about 
+  - *spatial coverage*: geographical area to which the artefact refers (only required for maps or similar objects)
+  - *temporal coverage*: time period to which an artefact refers (only required for materials such as archival records for which it makes sense) 
   - *language\**: languages and/or scripts used (only required for text-bearing objects) 
-- Required metadata about the Digital Object
-  - *source\**: URL links to native metadata record(s) for digital object, if they exist. May also link to digitisation documentation if it exists.
+- Required metadata about the Digital Asset
+  - *source\**: URL links to native metadata record(s) for digital asset, if they exist. If not, the a link to the record for the physical artefact may be used. 
   - *references\**: URL link(s) to digitised object(s) if available
   - *license\**: license for the digitised object and its associated metadata record, which must be compliant with UKRI research data policy as described above
-  - *rights holder*: name of the owner of the rights to the digitised object
+  - *rights holder*: name of the owner of the rights to the digital asset
   - *format*: description of file format of the digitised object
-  - *identifer\**: one or more persistent identifiers for the object, and any local identifiers  
-  - *publisher*: name of the organisation originally publishing the metadata record and digitised object
-  - *issued*: date that the metadata record and digtised object were published
+  - *identifer\**: one or more persistent identifiers for the digital asset, and any local identifiers  
+  - *publisher*: name of the organisation originally publishing the metadata record and digital asset
+  - *issued*: date that the metadata record and digtised object were last updated
 
 **Extended**
 - Baseline requirements plus the following qualifications...
-- Required metadata about the Physical Object
+- Required metadata about the Physical Artefact
   - *creator\**: must reference a recognised identity resource such as a Wikidata URL (as mentioned above) or an [ISNI](https://isni.org/) reference URL  
   - *contributor\**: as with *creator*
   - *created*: must use [ISO8601](https://www.iso.org/standard/70908.html) standard date format but can use Extended Date-Time Format (EDTF) to express uncertainty
+  - *subject\**: must contain items drawn from a controlled vocabulary such as [LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/) which describes what the object is about
   - *spatial coverage*: must use one of [ISO 6709](https://en.wikipedia.org/wiki/ISO_6709) (geospatial coordinates), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity.
   - *language\**: must use one of [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/iso639a.html) language identifers
-  - *provenance\**: URL link to selection documentation, this may include accession details and appraisal documentation. 
-- Required metadata about the Digital Object
+  - *provenance\**: URL link to selection documentation, this may include multiple documents covering accession, digitisation and/or appraisal  
+- Required metadata about the Digital Asset
   -  *rights holder*: as with *creator*
   -  *format*: must use [MIME Type](http://www.iana.org/assignments/media-types/)
   -  *publisher*: must use [Research ORganisation](https://ror.org/) identifier 
@@ -198,13 +203,13 @@ Items marked with an asterisk may occur more than once in a metadata record. The
 
 **Aspirational**
 - Extended requirements plus...
-- *subject\**: One or more items drawn from a controlled vocabulary such as [LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html) which describes what the object is about
 - Previous version of metadata records should continue to be made available (although not necessarily in N-RICH), so researchers can understand how descriptions have changed over time
 - Rich contextual and provenance metadata. Both EDM and LinkedArt support an event based approach to metadata (LinkedArt uses the term "Activity"). An event is typically located at a particular time and place, involves one or more agents (the people, places, organisations involved in the event) and results in a change to the object involved. The change may be terms of meaning, understanding or cultural relevance as much as anything physical. This mechanism allows the capture of complex narratives around digital objects.
 - Event/activity details concerning people, organisations, places and time must conform to the same standards as other metadata.   
 
 ### Guidelines
 
+-If a Wikidata entry exists for a person, organisation or place it should be used *in addition* to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
 - Some objects might only be described at an aggregate level (e.g. boxes of material). This can be readily accommodated since a record can link to multiple digitised objects (*references*).
 - Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
