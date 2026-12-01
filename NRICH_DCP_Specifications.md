@@ -164,7 +164,6 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | [Associated place](https://collectionstrust.org.uk/resource/associated-place/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to place. |
 | Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | [Associated date](https://collectionstrust.org.uk/resource/associated-date/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to the date / period. |
 | Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | [Content - language](https://collectionstrust.org.uk/resource/content-language/) | This is quite specific for printed material, so doesn’t sit very clearly within Spectrum but it can be done via content-language. |
-| Extended | Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | [Material](https://collectionstrust.org.uk/resource/material/) |  |
 
 **LinkedArt Mapping**
 
@@ -190,7 +189,6 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | Produced_by<br>- Type:<br> - Took_place_at | Type can be used to define to relationship to the spatial |
 | Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | Produced_by<br>- Type:<br> - timespan | Type can be used to define to relationship to the temporal |
 | Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | Type: “LinguisticObject”<br>- Classified_as<br>  - Language |  |
-| Extended | Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | Made_of<br>- Type: “Material”<br>- Label: | The actual material is recorded in label |
 
 **Europeana Data Model Mapping**
 
@@ -216,7 +214,6 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | edm:ProvidedCHO<br>- dcterms:spatial |  |
 | Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | edm:ProvidedCHO<br>- dcterms:temporal |  |
 | Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | edm:ProvidedCHO<br>- dc:language |  |
-| Extended | Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | edm:ProvidedCHO<br>- dc:format |  |
 
 Note: for the EDM to connect the artefact and digital asset metadata, an aggregation class is needed with the following set of propertie
 
