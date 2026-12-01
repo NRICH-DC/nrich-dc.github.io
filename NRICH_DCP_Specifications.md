@@ -64,8 +64,8 @@ Transparency around how and why selections decisions have been made is essential
 so that the researchers and the public can understand gap between what is
 available and what exists (or exist*ed*). This information is made available in
 the documents outlined in the table below. 
-- When a document exists, it MUST be made available online.
-- When collection or item level documentation exists, it MUST be linked in the *provenance* metadata for the objects to which they apply.
+- When a document exists, it MUST be made available online unless there are legal or ethical concerns that indicate otherwise.
+- When published collection or item level documentation exists, it MUST be linked in the *provenance* metadata for the objects to which they apply.
 - When CARE (see below) considerations apply, they MUST be covered in an appropriate item or collection level appraisal document.
 
 | Document  | Requirements |
