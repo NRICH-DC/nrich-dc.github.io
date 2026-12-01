@@ -207,6 +207,10 @@ Provided records confirm to one of the compliance levels, contributors are encou
 - Rich contextual and provenance metadata. Both EDM and LinkedArt support an event based approach to metadata (LinkedArt uses the term "Activity"). An event is typically located at a particular time and place, involves one or more agents (the people, places, organisations involved in the event) and results in a change to the object involved. The change may be terms of meaning, understanding or cultural relevance as much as anything physical. This mechanism allows the capture of complex narratives around digital objects.
 - Event/activity details concerning people, organisations, places and time must conform to the same standards as other metadata.   
 
+### Mappings
+
+The [Formal Specifications](https://github.com/NRICH-DC/nrich-dc.github.io/blob/neilsjefferies-patch-1/NRICH_DCP_Specifications.md?id=top) provide detailed mappings showing how these these metadata requirements can be met using Dublin Core, EDM and LinkedArt metadata formats. It also includes additional mappings for other common standards such as SPECTRUM, MARC and ISAD(G). 
+
 ### Guidelines
 
 -If a Wikidata entry exists for a person, organisation or place it should be used *in addition* to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
