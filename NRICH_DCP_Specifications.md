@@ -105,7 +105,7 @@ Note that some fields specifically refer to attributes of the artefacts being d
 - Standardised formats, controlled vocabularies or authoritative references SHOULD be used in preference to plaintext where this is indicated in parentheses.
 - If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in addition to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
 - It can be useful to see how metadata (catalogues) have changed when they are updated. Keeping historical metadata records and making them available online is OPTIONAL.
-- Items marked with an asterisk may occur more than once in a metadata record. 
+- Items marked with an asterisk can occur more than once in a metadata record. 
 
 **Metadata about the Physical Artefact**
 
@@ -243,10 +243,10 @@ Other useful mappings have already been published elsewhere, although they are m
 ### Guidelines
 
 - Some objects might only be described at an aggregate level (e.g. boxes of material). This can be readily accommodated since a record can link to multiple digitised objects (*references*).
-- Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
+- Some objects, might not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there will be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
-- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that may be useful where open licensing may not be possible or desirable.
+- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that can be useful where open licensing is not be possible or desirable.
 
 ## Imaging
 
@@ -257,12 +257,12 @@ verify compliance, with such standards, rendering them moot.
 
 **Colour**
 - Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
-- Microfilm and other monochrome materials may OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
+- Microfilm and other monochrome materials can OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
 - Images SHOULD aim for daylight white balance (5000-6000K colour temperature)
 - Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
-- Images MUST be a minimum of 4.5 migapixels. There is no maximum although very large images may be composed of smaller images tiled/stitched together/ 
+- Images MUST be a minimum of 4.5 migapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together 
 - Material between A5 and A3 in size MUST be captured at a minimum of 300 DPI, giving images between 4.5 and 17.5 megapixels. 
 - Smaller objects MUST be imaged at an appropriately higher resolution to give a similar final image size, e.g.:
   - 6x4 inch photographs at a minimum of 600 DPI
