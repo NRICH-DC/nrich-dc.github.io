@@ -1,4 +1,4 @@
-# N-RICH Digitisation Capabilities - Formal Specifications<a name="top"></a>
+# N-RICH Digitisation Capabilities - Formal Specifications<a id="top"></a>
 
 ## Introduction
 
@@ -105,7 +105,7 @@ Note that some fields specifically refer to attributes of the artefacts being d
 - Standardised formats, controlled vocabularies or authoritative references SHOULD be used in preference to plaintext where this is indicated in parentheses.
 - If a [Wikidata](https://www.wikidata.org/wiki/Wikidata:Main_Page) entry exists for a person, organisation or place it SHOULD be used in addition to any other authoritative sources. While Wikidata is not the authoritative source for information on these entities itself, it links to multiple such sources and can be a valuable disambiguation tool.
 - It can be useful to see how metadata (catalogues) have changed when they are updated. Keeping historical metadata records and making them available online is OPTIONAL.
-- Items marked with an asterisk may occur more than once in a metadata record. 
+- Items marked with an asterisk can occur more than once in a metadata record. 
 
 **Metadata about the Physical Artefact**
 
@@ -113,16 +113,16 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | :--- | :--- |
 | dc:title | MUST be present, plaintext |
 | dc:description | MUST be present, plaintext |
-| dc:type* | MUST be present, plaintext keywords or MAY use [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
+| dc:type* | MUST be present, plain text keywords or SHOULD use a controlled vocabulary such as [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
 | dc:identifier | MUST be present |
-| dc:creator* | MUST be present, plaintext names or MAY use authority references such as [ISNI](https://isni.org/)/Wikipedia |
-| dc:contributor* | MAY be present if required, plaintext names or MAY use authority references/Wikipedia (as with *creator*) | 
-| dcterms:created | MUST be present, MAY USE ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
-| dc:subject* | MUST be present, MAY use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
-| dcterms:spatial | MUST be present for maps and similar materials, MAY use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
-| dcterms:temporal | MUST be present for archival records and other materials with a temporal scope, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
-| dc:language* | MUST be present for text-bearing artefacts, MAY use [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/so639a.html)) identifiers |
-| dcterms:provenance* | MAY be present, MUST be one or more URL links to selection documentation where it exists at an organisational or item level |
+| dc:creator* | MUST be present, plaintext names or SHOULD use authority references such as [ISNI](https://isni.org/)/Wikipedia |
+| dc:contributor* | MUST be present, if required, plaintext names or SHOULD use authority references/Wikipedia (as with *creator*) | 
+| dcterms:created | MUST be present, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:subject* | MUST be present, SHOULD use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
+| dcterms:spatial | MUST be present for maps and similar materials, SHOULD use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
+| dcterms:temporal | MUST be present for archival records and other materials with a temporal scope, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:language* | MUST be present for text-bearing artefacts, SHOULD use [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/so639a.html)) identifiers |
+| dcterms:provenance* | SHOULD be present, MUST be one or more URL links to selection documentation where it exists at an organisational or item level |
 
 **Metadata about Digital Asset**
 
@@ -131,11 +131,11 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | dc:source* | MUST be present, provided a relevant record exists online. MUST be a URL link to the original native metadata record for the digital asset, or, if not available, the physical artefact |
 | dcterms:references* | MUST be present, provided the digital asset exists online. MUST be a URL referencing a IIIF manifest |
 | dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy |
-| dcterms:rightsHolder | MUST be present, MAY use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
-| dc:format | MUST be present, provided the digital asset is available online, and MAY use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
+| dcterms:rightsHolder | MUST be present, SHOULD use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
+| dc:format | MUST be present, provided the digital asset is available online, and SHOULD use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
 | dc:identifier* | MUST be present and include at least one persistent identifier |
-| dc:publisher | MUST be present, MAY use [ROR](https://ror.org/) |
-| dcterms:issued | MUST be present, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | 
+| dc:publisher | MUST be present, SHOULD use [ROR](https://ror.org/) |
+| dcterms:issued | MUST be present, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | 
 
 ### Mappings 
 This specification allows for the use of the Europeana Data Model and LinkedArt as metadata publishing formats in addition to Dublin Core. These are more expressive models which can permit a more nuanced expression of object metadata (see OPTIONAL Event Metadata below). Whichever standards is chosen, they MUST be serialised as [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) or JSON-LD for harvesting. This section provides field mappings between the respective standards as well as SPECTRUM, and others.
@@ -243,10 +243,10 @@ Other useful mappings have already been published elsewhere, although they are m
 ### Guidelines
 
 - Some objects might only be described at an aggregate level (e.g. boxes of material). This can be readily accommodated since a record can link to multiple digitised objects (*references*).
-- Some objects, may not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there may be no *references* in the metadata record. This can also apply to undigitised items.
+- Some objects, might not be able to be made available online for GDPR, CARE sensitivity or other cultural or legal reasons. It is still possible to publish a useful metadata record that records the existence of the object and document how it can be accessed. In this case there will be no *references* in the metadata record. This can also apply to undigitised items.
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
-- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that may be useful where open licensing may not be possible or desirable.
+- [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that can be useful where open licensing is not be possible or desirable.
 
 ## Imaging
 
@@ -257,12 +257,12 @@ verify compliance, with such standards, rendering them moot.
 
 **Colour**
 - Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
-- Microfilm and other monochrome materials may OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
+- Microfilm and other monochrome materials can OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
 - Images SHOULD aim for daylight white balance (5000-6000K colour temperature)
 - Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
-- Images MUST be a minimum of 4.5 migapixels. There is no maximum although very large images may be composed of smaller images tiled/stitched together/ 
+- Images MUST be a minimum of 4.5 migapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together 
 - Material between A5 and A3 in size MUST be captured at a minimum of 300 DPI, giving images between 4.5 and 17.5 megapixels. 
 - Smaller objects MUST be imaged at an appropriately higher resolution to give a similar final image size, e.g.:
   - 6x4 inch photographs at a minimum of 600 DPI
