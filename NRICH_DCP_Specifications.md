@@ -113,16 +113,16 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | :--- | :--- |
 | dc:title | MUST be present, plaintext |
 | dc:description | MUST be present, plaintext |
-| dc:type* | MUST be present, plaintext keywords or MAY use [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
+| dc:type* | MUST be present, plain text keywords or SHOULD use a controlled vocabulary such as [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
 | dc:identifier | MUST be present |
-| dc:creator* | MUST be present, plaintext names or MAY use authority references such as [ISNI](https://isni.org/)/Wikipedia |
-| dc:contributor* | MAY be present if required, plaintext names or MAY use authority references/Wikipedia (as with *creator*) | 
-| dcterms:created | MUST be present, MAY USE ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
-| dc:subject* | MUST be present, MAY use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
-| dcterms:spatial | MUST be present for maps and similar materials, MAY use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
-| dcterms:temporal | MUST be present for archival records and other materials with a temporal scope, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
-| dc:language* | MUST be present for text-bearing artefacts, MAY use [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/so639a.html)) identifiers |
-| dcterms:provenance* | MAY be present, MUST be one or more URL links to selection documentation where it exists at an organisational or item level |
+| dc:creator* | MUST be present, plaintext names or SHOULD use authority references such as [ISNI](https://isni.org/)/Wikipedia |
+| dc:contributor* | MUST be present, if required, plaintext names or SHOULD use authority references/Wikipedia (as with *creator*) | 
+| dcterms:created | MUST be present, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:subject* | MUST be present, SHOULD use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
+| dcterms:spatial | MUST be present for maps and similar materials, SHOULD use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
+| dcterms:temporal | MUST be present for archival records and other materials with a temporal scope, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
+| dc:language* | MUST be present for text-bearing artefacts, SHOULD use [RFC3066](http://www.ietf.org/rfc/rfc3066.txt)/[ISO 639](http://www.oasis-open.org/cover/so639a.html)) identifiers |
+| dcterms:provenance* | SHOULD be present, MUST be one or more URL links to selection documentation where it exists at an organisational or item level |
 
 **Metadata about Digital Asset**
 
@@ -131,11 +131,11 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | dc:source* | MUST be present, provided a relevant record exists online. MUST be a URL link to the original native metadata record for the digital asset, or, if not available, the physical artefact |
 | dcterms:references* | MUST be present, provided the digital asset exists online. MUST be a URL referencing a IIIF manifest |
 | dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy |
-| dcterms:rightsHolder | MUST be present, MAY use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
-| dc:format | MUST be present, provided the digital asset is available online, and MAY use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
+| dcterms:rightsHolder | MUST be present, SHOULD use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
+| dc:format | MUST be present, provided the digital asset is available online, and SHOULD use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
 | dc:identifier* | MUST be present and include at least one persistent identifier |
-| dc:publisher | MUST be present, MAY use [ROR](https://ror.org/) |
-| dcterms:issued | MUST be present, MAY use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | 
+| dc:publisher | MUST be present, SHOULD use [ROR](https://ror.org/) |
+| dcterms:issued | MUST be present, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) | 
 
 ### Mappings 
 This specification allows for the use of the Europeana Data Model and LinkedArt as metadata publishing formats in addition to Dublin Core. These are more expressive models which can permit a more nuanced expression of object metadata (see OPTIONAL Event Metadata below). Whichever standards is chosen, they MUST be serialised as [RDF/XML](https://www.w3.org/TR/rdf-syntax-grammar/) or JSON-LD for harvesting. This section provides field mappings between the respective standards as well as SPECTRUM, and others.
