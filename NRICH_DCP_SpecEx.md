@@ -235,7 +235,6 @@ This section focuses on minimum quality guidelines for 2D imaging materials. Whi
 
 **Baseline**
 - The specification aims for a complete image of an object to be a minimum of 4.5 megapixels in resolution. This is within the reach of almost all digital and phone cameras currently available. A typical image is more likely to be 10-18 meagpixels. For comparison, a typical monitor is around 2-4 megapixels so it allows a modest amount of zooming in for more detail.
-- For objects with high levels of detail, it makes sense to capture more detailed images, perhaps using image stitching software or in-camera panorama features to combine multiple images. IIIF viewers provide the ability to zoom and pan across larger images automatically.
 - Colour objects should be captured using 24-bit colour (8-bits per colour channel) which is standard for most cameras.
 - Monochrome sources such as microfilm may be captured using 8-bit greyscale.
 - Objects must span at least 90% of the final image in one direction (to allow for long, thin objects) but they should not extend right to the edge of the image so viewers can be sure that no part of the object is cut off.
@@ -243,12 +242,18 @@ This section focuses on minimum quality guidelines for 2D imaging materials. Whi
 
 **Extended**
 - Baseline requirements plus...
+  - For large objects or objects with high levels of detail, it makes sense to capture multiple images, perhaps using image stitching software or in-camera panorama features to combine them into a larger  image. IIIF viewers provide the ability to zoom and pan across larger images automatically.
+  - If detail is limited to a few areas of an object, each area could be captured individually without the need for stitching.
+  - For 3D objects, images taken from multiple angles should be provided to give a effective representation of the entire object.    
+  - For objects comprised of multiple parts, each significant part should be imaged separately (e.g. pages in a book).  
 - Objects can, of course, be imaged at higher resolutions than baseline requirements if resources permit. They are, however, made available online in the same way as lower resolution images.
 
 **Aspirational**
 - Extended requirements plus...
-- More advanced techniques such as hyperspectral imaging are very specific to particular projects and must be published as separate digital objects alongside conventional imaging. 
-- Such objects should be accompanied by digitisation selection documentation detailing why the techniques in question were chosen.      
+  - More advanced techniques such as hyperspectral imaging are very specific to particular projects and must be published as separate digital objects alongside conventional imaging. 
+    - Such objects should be accompanied by digitisation selection documentation detailing why the techniques in question were chosen.
+  - Additional images that place an object in its wider context
+  - Additional reproductions of an object outside the scope of this specification: *e.g.* multimedia, X-ray and CT tomography, 2.5D and 3D models       
 
 ### Guidelines
 
