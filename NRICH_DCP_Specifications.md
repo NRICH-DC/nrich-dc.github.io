@@ -258,7 +258,7 @@ verify compliance, with such standards, rendering them moot.
 **Colour**
 - Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
 - Microfilm and other monochrome materials can OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
-- Images SHOULD aim for daylight white balance (5000-6000K colour temperature)
+- Full-colour images SHOULD aim for daylight white balance (5000-6000K colour temperature)
 - Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
@@ -272,7 +272,7 @@ verify compliance, with such standards, rendering them moot.
 - Objects with levels of detail SHOULD be imaged at a higher resolution sufficient to capture the detail.
 
 **Composition**
-- All items MUST include at least one image of the complete object to enable visual identification. It MUST have the following characteristics: 
+- All items MUST include at least one full-colour or greyscale image of the complete object to enable visual identification. It MUST have the following characteristics: 
   - The image MUST have a sufficient clear border/margin to demonstrate to users that the entire item has been captured
   - The item MUST occupy at least 90% of the image in at least one direction. This allows for long-thin objects
   - The item MUST be captured against a neutral background that makes the edges of the item easily discernible
@@ -281,8 +281,9 @@ verify compliance, with such standards, rendering them moot.
 **Additional Images***
 - Items comprising multiple parts (e.g. pages in a book) SHOULD include at least one image of each significant part   
 - Items with fine details of importance SHOULD include close-up images of those details
-- Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically.
-- For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap.     
+- Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically
+- For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap
+- Additional images of the object may OPTIONALLY be included where they add useful information, *e.g.* picturing an object its wider context, or hyperspectral or x-ray imaging  
 
 ### Guidelines
 
