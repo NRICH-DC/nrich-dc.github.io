@@ -250,14 +250,14 @@ This section focuses on minimum quality guidelines for 2D imaging materials. Whi
 
 **Aspirational**
 - Extended requirements plus...
-  - More advanced techniques such as hyperspectral imaging are very specific to particular projects and must be published as separate digital objects alongside conventional imaging. 
+  - More advanced techniques such as hyperspectral imaging are very specific to particular projects and must be published alongside conventional imaging. 
     - Such objects should be accompanied by digitisation selection documentation detailing why the techniques in question were chosen.
-    - This also includes, additional reproductions of an object outside the scope of this specification, such as:
+    - This also applies to additional reproductions of an object outside the scope of this specification, such as:
       - Multimedia
       - X-ray and CT tomography, Raman spectroscopy - that can provide additional information about the condition or composition of the object
       - 2.5D scanning with oblique lighting that can capture surface detail
       - 3D scanning and the resulting models  
-  - Additional images that place an object in its wider context do not need to be published separately and can be included in the object publication
+  - Additional images that place an object in its wider context do not require further documentation
 
 ### Guidelines
 
