@@ -283,7 +283,8 @@ verify compliance, with such standards, rendering them moot.
 - Items with fine details of importance SHOULD include close-up images of those details
 - Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically
 - For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap
-- Additional images of the object may OPTIONALLY be included where they add useful information, *e.g.* picturing an object its wider context, or hyperspectral or x-ray imaging  
+- Additional images of the object may OPTIONALLY be included where they add useful information, *e.g.* picturing an object its wider context, or hyperspectral or x-ray imaging
+- When additional forms of reproduction are employed, selection documentation MUST be provided to indicate why and how.    
 
 ### Guidelines
 
