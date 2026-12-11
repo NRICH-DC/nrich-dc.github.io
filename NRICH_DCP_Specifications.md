@@ -37,8 +37,8 @@ or digitisation.
 This includes descriptive information about the underlying artefect and
 technical information but, also links to related objects and rights related
 information.
-- **Imaging** is largely a technical activity and thus amenable to setting and
-measuring quality standards.
+- **Reproduction** is largely a technical activity and thus amenable to setting and
+measuring quality standards. This specification focuses on 2D imaging. 
 - **Preservation** concerns the long-term availability of the digitised object
 (to avoid having to re-digitise). Often file formats suitable for preservation
 are not optimal for use by the public or researchers.
@@ -248,7 +248,7 @@ Other useful mappings have already been published elsewhere, although they are m
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
 - [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that can be useful where open licensing is not be possible or desirable.
 
-## Imaging
+## Reproduction
 
 This section focuses on minimum quality guidelines for 2D imaging materials. While it is possible to go into considerable detail on quality standards, many organisations will lack the technical capacity to conform to, or
 verify compliance, with such standards, rendering them moot.
