@@ -262,7 +262,7 @@ verify compliance, with such standards, rendering them moot.
 - Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
-- Images MUST be a minimum of 4.5 migapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together 
+- Images MUST be a minimum of 4.5 megapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together 
 - Material between A5 and A3 in size MUST be captured at a minimum of 300 DPI, giving images between 4.5 and 17.5 megapixels. 
 - Smaller objects MUST be imaged at an appropriately higher resolution to give a similar final image size, e.g.:
   - 6x4 inch photographs at a minimum of 600 DPI
@@ -272,15 +272,17 @@ verify compliance, with such standards, rendering them moot.
 - Objects with levels of detail SHOULD be imaged at a higher resolution sufficient to capture the detail.
 
 **Composition**
-- All images MUST have a sufficient clear border/margin to demonstrate to users that the entire item has been captured.
-- The item MUST occupy at least 90% of the image in at least one direction. This allows for long-thin objects
-- Images MUST be captured against a neutral background that makes this easily discernable.
+- All items MUST include at least one image of the complete object to enable visual identification. It MUST have the following characteristics: 
+  - The image MUST have a sufficient clear border/margin to demonstrate to users that the entire item has been captured
+  - The item MUST occupy at least 90% of the image in at least one direction. This allows for long-thin objects
+  - The item MUST be captured against a neutral background that makes the edges of the item easily discernible
+- These composition requirements are relaxed for any additional images of an object 
 
-**Tiling**
-- If a single image cannot capture an object in its entirety, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be stitched together programatically.
-
-**Coverage**
-- For 2D imaging covering 3D objects, sufficient images should be captured to ensure a reasonable impression of the whole object can be conveyed.
+**Additional Images***
+- Items comprising multiple parts (e.g. pages in a book) SHOULD include at least one image of each significant part   
+- Items with fine details of importance SHOULD include close-up images of those details
+- Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically.
+- For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap.     
 
 ### Guidelines
 
