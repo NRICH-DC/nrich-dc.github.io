@@ -142,89 +142,103 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 
 **Spectrum mapping**
 
-| **Standard level** | **Metadata type** | **Dublin Core** | **Spectrum mapping** | **Notes** |
-| --- | --- | --- | --- | --- |
-| Baseline | Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | [Title](https://collectionstrust.org.uk/resource/title/)<br> If no formal title, then:<br>[Object name](https://collectionstrust.org.uk/resource/object-name/)<br> - [Object name type](https://collectionstrust.org.uk/resource/object-name-type/)  | In Spectrum, Object name has a sub field of Object name type which should be used to denote if it is a simple name, specific or taxonomic name. |
-| Baseline | Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | [Object number](https://collectionstrust.org.uk/resource/object-number/) |  |
-| Baseline | Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | [Brief description](https://collectionstrust.org.uk/resource/brief-description/) |  |
-| Baseline | Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | [Object name](https://collectionstrust.org.uk/resource/object-name/)<br> - [Object name type](https://collectionstrust.org.uk/resource/object-name-type/) = object type | In Spectrum, Object name has a sub field of Object name type which should be used to denote if it is a simple name, specific or taxonomic name. For type, it should say ‘object type’. |
-| Baseline | Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | [Object production person](https://collectionstrust.org.uk/resource/object-production-person/)<br>[Object production organisation](https://collectionstrust.org.uk/resource/object-production-organisation/)<br>[Object production people](https://collectionstrust.org.uk/resource/object-production-people/) | Spectrum breaks this down into people, organisation and person. There isn’t a generic creator. |
-| Baseline | Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | [Associated person](https://collectionstrust.org.uk/resource/associated-person/)<br>[Associated organisation](https://collectionstrust.org.uk/resource/associated-organisation/)<br>[Associated people](https://collectionstrust.org.uk/resource/associated-people/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Spectrum breaks this down into people, organisation and person. There isn’t a generic creator.<br><br>Association type is used to define the type of association / contribution. |
-| Baseline | Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | [Object production date](https://collectionstrust.org.uk/resource/object-production-date/) |  |
-| Baseline | Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | [Object history note](https://collectionstrust.org.uk/resource/object-history-note/) |  |
-| Baseline | Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | [Reproduction number](https://collectionstrust.org.uk/resource/reproduction-number/) | This doesn’t really exist in Spectrum. The closest would be Reproduction number, which would be a unique ID linked to the digital asset. However, that relates more directly to identifier below. So perhaps this is a gap? |
-| Baseline | Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | [Current reproduction location](https://collectionstrust.org.uk/resource/current-reproduction-location/) | Based on this being identified as the property that the IIIF manifest would be shared under. |
-| Baseline | Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | [Rights out type](https://collectionstrust.org.uk/resource/rights-out-type/) |  |
-| Baseline | Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | [Right holder – Person](https://collectionstrust.org.uk/resource/right-holder/)<br>[Right holder – Organisation](https://collectionstrust.org.uk/resource/right-holder/)<br>[Right holder - People](https://collectionstrust.org.uk/resource/right-holder/) |  |
-| Baseline | Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | [Reproduction format](https://collectionstrust.org.uk/resource/reproduction-format/) |  |
-| Baseline | Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | [Reproduction number](https://collectionstrust.org.uk/resource/reproduction-number/) |  |
-| Baseline | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | [Reproduction creator](https://collectionstrust.org.uk/resource/reproduction-creator/) |  |
-| Baseline | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | [Reproduction date](https://collectionstrust.org.uk/resource/reproduction-date/) |  |
-| Extended | Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | [Associated concept](https://collectionstrust.org.uk/resource/associated-concept/) | Spectrum does not have a generic subject or keyword. Associated concept is what Museum Data Service has used to record subjects and keywords in museum metadata. |
-| Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | [Associated place](https://collectionstrust.org.uk/resource/associated-place/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to place. |
-| Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | [Associated date](https://collectionstrust.org.uk/resource/associated-date/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to the date / period. |
-| Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | [Content - language](https://collectionstrust.org.uk/resource/content-language/) | This is quite specific for printed material, so doesn’t sit very clearly within Spectrum but it can be done via content-language. |
+| **Metadata type** | **Dublin Core** | **Spectrum mapping** | **Notes** |
+| :---: | :---: | :---: | :---: |
+| Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | [Title](https://collectionstrust.org.uk/resource/title/)<br> If no formal title, then: [Object name](https://collectionstrust.org.uk/resource/object-name/)<br> - [Object name type](https://collectionstrust.org.uk/resource/object-name-type/) | In Spectrum, Object name has a sub field of Object name type which should be used to denote if it is a simple name, specific or taxonomic name. |
+| Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | [Object number](https://collectionstrust.org.uk/resource/object-number/) |  |
+| Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | [Brief description](https://collectionstrust.org.uk/resource/brief-description/) |  |
+| Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | [Object name](https://collectionstrust.org.uk/resource/object-name/)<br> - [Object name type](https://collectionstrust.org.uk/resource/object-name-type/) = object type | In Spectrum, Object name has a sub field of Object name type which should be used to denote if it is a simple name, specific or taxonomic name. For type, it should say ‘object type’. |
+| Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | [Object production person](https://collectionstrust.org.uk/resource/object-production-person/)<br> [Object production organisation](https://collectionstrust.org.uk/resource/object-production-organisation/)<br> [Object production people](https://collectionstrust.org.uk/resource/object-production-people/) | Spectrum breaks this down into people, organisation and person. There isn’t a generic creator. |
+| Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | [Associated person](https://collectionstrust.org.uk/resource/associated-person/)<br> [Associated organisation](https://collectionstrust.org.uk/resource/associated-organisation/)<br> [Associated people](https://collectionstrust.org.uk/resource/associated-people/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Spectrum breaks this down into people, organisation and person. There isn’t a generic creator.<br>  Association type is used to define the type of association / contribution. |
+| Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | [Object production date](https://collectionstrust.org.uk/resource/object-production-date/) |  |
+| Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | [Associated concept](https://collectionstrust.org.uk/resource/associated-concept/) | Spectrum does not have a generic subject or keyword. Associated concept is what Museum Data Service has used to record subjects and keywords in museum metadata. |
+| Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | [Associated place](https://collectionstrust.org.uk/resource/associated-place/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to place. |
+| Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | [Associated date](https://collectionstrust.org.uk/resource/associated-date/)<br> - [Association type](https://collectionstrust.org.uk/resource/association-type/) | Association type would be used to define the type of relationship to the date / period. |
+| Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | [Content - language](https://collectionstrust.org.uk/resource/content-language/) | This is quite specific for printed material, so doesn’t sit very clearly within Spectrum but it can be done via content-language. |
+| Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | [Material](https://collectionstrust.org.uk/resource/material/) |  |
+| Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | [Object history note](https://collectionstrust.org.uk/resource/object-history-note/) |  |
+| Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) |  | There is no direct Spectrum Unit of Information for this. The N-RICH specification requires a URL to the metadata record and that should be recorded here. |
+| Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | [Current reproduction location](https://collectionstrust.org.uk/resource/current-reproduction-location/) | Based on this being identified as the property that the IIIF manifest would be shared under. |
+| Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | [Rights out type](https://collectionstrust.org.uk/resource/rights-out-type/) |  |
+| Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | [Right holder – Person](https://collectionstrust.org.uk/resource/right-holder/)<br> [Right holder – Organisation](https://collectionstrust.org.uk/resource/right-holder/)<br> [Right holder - People](https://collectionstrust.org.uk/resource/right-holder/) |  |
+| Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | [Reproduction format](https://collectionstrust.org.uk/resource/reproduction-format/) |  |
+| Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | [Reproduction number](https://collectionstrust.org.uk/resource/reproduction-number/) |  |
+| Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | [Reproduction creator](https://collectionstrust.org.uk/resource/reproduction-creator/) |  |
+| Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | [Reproduction date](https://collectionstrust.org.uk/resource/reproduction-date/) |  |
+
+
+
+
 
 **LinkedArt Mapping**
 
-| **Standard level** | **Metadata type** | **Dublin Core** | **Linked Art** **mapping** | **Notes** |
-| --- | --- | --- | --- | --- |
-| Baseline | Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | Identified_by<br> - Type: “Name”<br> - Label: | The name or title of the artefact should be recorded under the label property |
-| Baseline | Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | Identified_by<br> - Type: “Identifier”<br> - Label: | The identifier is specified in the label property |
-| Baseline | Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | Referred_to_by<br> - Type: “LinguisticObject”<br>  - Classified_as<br>    - Type: "Description"<br> - Content:  | The description is recorded under the content property. |
-| Baseline | Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | Classified_as<br> - Type<br>  -Type_of_work |  |
-| Baseline | Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | Produced_by<br>- Type: “Production”<br>- Carried_out_by |  |
-| Baseline | Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | Produced_by<br>- Type:<br>   - Carried_out_by | The type specifies the contribution |
-| Baseline | Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | Produced_by<br> - Timespan |  |
-| Baseline | Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | Type: “Activity”<br>- Type: “Provenance Activity” | LinkedArt has quite a structured approach to provenance, so under the activity type, defined as provenance activity, there are a range of other properties relating to timespan, acquisition, transfer of title, payment etc. |
-| Baseline | Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | Type: “DigitalObject”<br>  - Access_point<br>    - ID<br>    - Type: “Digital object” | ID would be where a URL would be added |
-| Baseline | Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | Subject_of<br> - Type: “LinguisticObject”<br> - Digitally_carried_by<br>  - Type: “DigitalObject”<br>  - Access_point<br>    - ID<br>    - Type: “Digital Object” | The ID is where the IIIF manifest would be added |
-| Baseline | Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | Type: “VisualItem”<br> - Referred_to_by<br>  - Type: “LinguisticObject”<br>  - Classified_as<br>    - Label: Copyright/License Statement<br>  - Content: | Content would be used to specify the actual licence. |
-| Baseline | Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | Type: “VisualItem”<br>- Subject_to<br>  - Type: “Right”<br>  - Classified_as<br>    - Label: [insert type of right]<br>  - Possessed_by<br>    - Label: [insert name of rights holder] | By using type of visual item, we are referring to a right of the visual, rather than the actual object.<br><br>The label of classified by specifies the type or right and the possessed by property allows you to give the name of the rights holder. |
-| Baseline | Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | Type: “DigitalObject”<br>- format |  |
-| Baseline | Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | Type: “DigitalObject”<br>- Identified_by<br>  - Type: “Identifier”<br>  - Content | The identifier will be recorded under content |
-| Baseline | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | Type: “DigitalObject”<br>- Created_by<br>- Type:<br> - Carried_out_by | Type could be ‘Creation’ or ‘Published’ with the person or organisation under ‘carried out by’. |
-| Baseline | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | Type: “DigitalObject”<br>- Created_by<br>- Type: “Creation”<br>- Timespan |  |
-| Extended | Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | Type: “VisualItem”<br>- About |  |
-| Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | Produced_by<br>- Type:<br> - Took_place_at | Type can be used to define to relationship to the spatial |
-| Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | Produced_by<br>- Type:<br> - timespan | Type can be used to define to relationship to the temporal |
-| Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | Type: “LinguisticObject”<br>- Classified_as<br>  - Language |  |
+
+
+| **Metadata type** | **Dublin Core** | **Linked Art mapping** | **Notes** |
+| :---: | :---: | :---: | :---: |
+| Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | Identified_by<br> - Type: “Name”<br> - Label: | The name or title of the artefact should be recorded under the label property |
+| Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | Identified_by<br> - Type: “Identifier”<br> - Label: | The identifier is specified in the label property |
+| Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | Referred_to_by<br> - Type: “LinguisticObject”<br> - Classified_as<br> - Type: "Description"<br> - Content: | The description is recorded under the content property. |
+| Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | Classified_as<br> - Type<br> -Type_of_work |  |
+| Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | Produced_by<br> - Type: “Production”<br> - Carried_out_by |  |
+| Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | Produced_by<br> - Type:<br> - Carried_out_by | The type specifies the contribution |
+| Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | Produced_by<br> - Timespan |  |
+| Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | Type: “VisualItem”<br> - About |  |
+| Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | Produced_by<br> - Type:<br> - Took_place_at | Type can be used to define to relationship to the spatial |
+| Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | Produced_by<br> - Type:<br> - timespan | Type can be used to define to relationship to the temporal |
+| Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | Type: “LinguisticObject”<br> - Classified_as<br> - Language |  |
+| Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | Made_of<br> - Type: “Material”<br> - Label: | The actual material is recorded in label |
+| Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | Type: “Activity”<br> - Type: “Provenance Activity” | LinkedArt has quite a structured approach to provenance, so under the activity type, defined as provenance activity, there are a range of other properties relating to timespan, acquisition, transfer of title, payment etc. |
+| Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | Type: “DigitalObject”<br> - Access_point<br> - ID<br> - Type: “Digital object” | ID would be where a URL would be added |
+| Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | Subject_of<br> - Type: “LinguisticObject”<br> - Digitally_carried_by<br> - Type: “DigitalObject”<br> - Access_point<br> - ID<br> - Type: “Digital Object” | The ID is where the IIIF manifest would be added |
+| Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | Type: “VisualItem”<br> - Referred_to_by<br> - Type: “LinguisticObject”<br> - Classified_as<br> - Label: Copyright/License Statement<br> - Content: | Content would be used to specify the actual licence. |
+| Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | Type: “VisualItem”<br> - Subject_to<br> - Type: “Right”<br> - Classified_as<br> - Label: [insert type of right]<br> - Possessed_by<br> - Label: [insert name of rights holder] | By using type of visual item, we are referring to a right of the visual, rather than the actual object.<br>  The label of classified by specifies the type or right and the possessed by property allows you to give the name of the rights holder. |
+| Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | Type: “DigitalObject”<br> - format |  |
+| Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | Type: “DigitalObject”<br> - Identified_by<br> - Type: “Identifier”<br> - Content | The identifier will be recorded under content |
+| Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | Type: “DigitalObject”<br> - Created_by<br> - Type:<br> - Carried_out_by | Type could be ‘Creation’ or ‘Published’ with the person or organisation under ‘carried out by’. |
+| Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | Type: “DigitalObject”<br> - Created_by<br> - Type: “Creation”<br> - Timespan |  |
+
 
 **Europeana Data Model Mapping**
 
-| **Standard level** | **Metadata type** | **Dublin Core** | **European** **Data** **Model** **mapping** | **Notes** |
-| --- | --- | --- | --- | --- |
-| Baseline | Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | edm:ProvidedCHO<br>- dc:title |  |
-| Baseline | Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | edm:ProvidedCHO<br>- dc:identifier |  |
-| Baseline | Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | edm:ProvidedCHO<br>- dc:description |  |
-| Baseline | Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | edm:ProvidedCHO<br>- dc:type |  |
-| Baseline | Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | edm:ProvidedCHO<br>- dc:creator |  |
-| Baseline | Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | edm:ProvidedCHO<br>- dc:contributor |  |
-| Baseline | Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | edm:ProvidedCHO<br>- dc:created |  |
-| Baseline | Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | edm:ProvidedCHO<br>- dc:provenance |  |
-| Baseline | Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | edm:WebResource<br>- dc:source | A URL |
-| Baseline | Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | edm:WebResource<br>- dcterms:isReferencedBy | Where a IIIF manifest would sit |
-| Baseline | Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:WebResource<br>- edm:rights | The EDM Rights  property is different to the dc:rights property below. The edm:rights property requires specific licences to be identified per digital asset / representation. |
-| Baseline | Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | edm:WebResource<br>- dc:rights | The dc:rights property can be used for more generic rights statements or to identify rights holders. |
-| Baseline | Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | edm:WebResource<br>- dc:format |  |
-| Baseline | Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | edm:WebResource<br>- dc:identifer |  |
-| Baseline | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:WebResource<br>- dc:publisher |  |
-| Baseline | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | edm:WebResource<br>- dcterms:issued |  |
-| Extended | Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | edm:ProvidedCHO<br>- dc:subject |  |
-| Extended | Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | edm:ProvidedCHO<br>- dcterms:spatial |  |
-| Extended | Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | edm:ProvidedCHO<br>- dcterms:temporal |  |
-| Extended | Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | edm:ProvidedCHO<br>- dc:language |  |
+| **Metadata type** | **Dublin Core** | **European Data Model mapping** | **Notes** |
+| :---: | :---: | :---: | :---: |
+| Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | edm:ProvidedCHO<br> - dc:title |  |
+| Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | edm:ProvidedCHO<br> - dc:identifier |  |
+| Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | edm:ProvidedCHO<br> - dc:description |  |
+| Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | edm:ProvidedCHO<br> - dc:type |  |
+| Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | edm:ProvidedCHO<br> - dc:creator |  |
+| Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | edm:ProvidedCHO<br> - dc:contributor |  |
+| Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | edm:ProvidedCHO<br> - dc:created |  |
+| Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | edm:ProvidedCHO<br> - dc:subject |  |
+| Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | edm:ProvidedCHO<br> - dcterms:spatial |  |
+| Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | edm:ProvidedCHO<br> - dcterms:temporal |  |
+| Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | edm:ProvidedCHO<br> - dc:language |  |
+| Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | edm:ProvidedCHO<br> - dc:format |  |
+| Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | edm:ProvidedCHO<br> - dc:provenance |  |
+| Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | edm:WebResource<br> - dc:source | A URL |
+| Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | edm:WebResource<br> - dcterms:isReferencedBy | Where a IIIF manifest would sit |
+| Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:WebResource<br> - edm:rights | The EDM Rights property is different to the dc:rights property below.<br> The edm:rights property requires specific licences to be identified per digital asset / representation. |
+| Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | edm:WebResource<br> - dc:rights | The dc:rights property can be used for more generic rights statements or to identify rights holders. |
+| Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | edm:WebResource<br> - dc:format |  |
+| Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | edm:WebResource<br> - dc:identifer |  |
+| Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:WebResource<br> - dc:publisher |  |
+| Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | edm:WebResource<br> - dcterms:issued |  |
 
-Note: for the EDM to connect the artefact and digital asset metadata, an aggregation class is needed with the following set of propertie
 
-| **Metadata type** | **Dublin Core** | **EDM** | **Notes** |
-| --- | --- | --- | --- |
-| Extended | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | ore:aggregatedCHO | This is the identifier of the artefact |
-| Extended | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | edm:isShownBy | This would be the same URL or IIIF manifest represented in either edm:WebResource, dc:source (URL) or edm:WebResource, dcterms:isReferencedBy (specifically for IIIF).  |
-| Extended | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | edm:hasView | IF there is more than one digital asset, this is used to represent secondary views. |
-| Extended | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:dataProvider | The name of the data provider for the artefact. This doesn’t directly relate to the N-RICH data standard, but would be relevant if using the EDM as there would need to be an organisation ID on Europeana for any organisation using EDM. |
-| Extended | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:provider | If there is a third party, ie the Museum Data Service, then their Europeana organisation ID is noted here. |
-| Extended | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:rights |  |
+
+Note: for the EDM to connect the artefact and digital asset metadata, an aggregation class is needed with the following set of properties
+
+| **Dublin Core** | **EDM** | **Notes** |
+| --- | --- | --- |
+| [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | ore:aggregatedCHO | This is the identifier of the artefact |
+| [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | edm:isShownBy | This would be the same URL or IIIF manifest represented in either edm:WebResource, dc:source (URL) or edm:WebResource, dcterms:isReferencedBy (specifically for IIIF). |
+| [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | edm:hasView | IF there is more than one digital asset, this is used to represent secondary views. |
+| [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:dataProvider | The name of the data provider for the artefact. This doesn’t directly relate to the N-RICH data standard, but would be relevant if using the EDM as there would need to be an organisation ID on Europeana for any organisation using EDM. |
+| [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:provider | If there is a third party, ie the Museum Data Service, then their Europeana organisation ID is noted here. |
+| [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:rights |  |
+
+
 
 **Other Mappings**
 
