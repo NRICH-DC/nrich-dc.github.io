@@ -246,9 +246,9 @@ Other useful mappings have already been published elsewhere, although they are m
 - Europeana have published a [Mapping from MARC to EDM](https://pro.europeana.eu/files/Europeana_Professional/EuropeanaTech/EuropeanaTech_taskforces/Mapping_Refinement_Extension/Case_studies/Polymath/Mapping%20EDM%20explanations.doc).
 - Archives Portal Europe have published a [Mapping from ISAD(G) to EDM](https://www.archivesportaleurope.net/uploads/files/2023_ISAD(G)2EDM.pdf).
 
-### OPTIONAL Event Metadata
+### OPTIONAL Additional Event Metadata
 
-- EDM and LinkedArt both support an event based approach to metadata (LinkedArt uses the term "Activity"). Collection holders publishing metadata using these formats can include arbitrary additional event-based metadata. This mechanism allows the expression of complex narratives around digital objects covering history, provenance and cultural impact.   
+The DC-based instantiation of the specification includes provision for a limited amount of basic event information (creation and publication). EDM and LinkedArt both support a richer event based approach to metadata (LinkedArt uses the term "Activity"). Collection holders publishing metadata using these formats can include arbitrary additional event-based metadata. This mechanism allows the expression of complex narratives around digital objects covering history, provenance and cultural impact.   
 - Events/activities MUST conform to the same requirements as other metadata:
   - Times/Dates MUST use [ISO8601](https://www.iso.org/standard/70908.html) with EDTF
   - Locations MUST use one of [ISO 6709](https://en.wikipedia.org/wiki/ISO_6709) (geospatial coordinates), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity.
@@ -270,26 +270,34 @@ verify compliance, with such standards, rendering them moot.
 ### Standard
 
 **Colour**
-- Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
+- Full colour materials MUST be captured in at least 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile 
+  - Use of High Dynamic Range (HDR) or high bits-per-colour imaging, and wider GAMUT colour spaces is OPTIONAL, for research purposes hyperspectral imaging provides more accurate true colour information   
 - Microfilm and other monochrome materials can OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
 - Full-colour images SHOULD aim for daylight white balance (5000-6000K colour temperature)
-- Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
+- Full-colour image series SHOULD include a colour calibration target such as [IT8](https://www.iso.org/standard/84133.html) or [ColorChecker](https://calibrite.com/) in at least one image
+  - An image series it a set of images of an object taken at one time with the same lighting and camera settings 
+  - These targets are aimed at print reproduction
+- Images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
-- Images MUST be a minimum of 4.5 megapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together 
-- Material between A5 and A3 in size MUST be captured at a minimum of 300 DPI, giving images between 4.5 and 17.5 megapixels. 
-- Smaller objects MUST be imaged at an appropriately higher resolution to give a similar final image size, e.g.:
+- Images MUST be a minimum of 4.5 megapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together
+  - Best practice images SHOULD be at least 16 megapixels  
+- Material between 25cm and 50cm in the longest dimension in size MUST be captured at a minimum of 300 DPI relative to the original object, giving images between 4.5 and 17.5 megapixels. In document terms this corresponds to A3-A5 paper sizes.  
+- Smaller objects MUST be imaged at an appropriately higher resolution to give a similar sized final image size, e.g.:
   - 6x4 inch photographs at a minimum of 600 DPI
   - 35mm transparencies at a minimum 4000 DPI
-- For documents imaged on film, images SHOULD correspond to resolution equivalent to at least 300 DPI for the original document
-- For larger objects, correspondingly, lower resolution imaging is permissible.
-- Objects with levels of detail SHOULD be imaged at a higher resolution sufficient to capture the detail.
+- For documents or other objects imaged on film, images MUST correspond to resolution equivalent to at least 300 DPI for the original objects (although limitations of the original image capture may mean that the effective resolution is rather lower)
+- For larger objects, correspondingly, lower resolution imaging is permissible to capture a whole-object image.
+  - Objects with higher levels of detail SHOULD be imaged at a resolution sufficient to capture the detail, 
+- Flat objects MUST be in focus across the entire object
+-   For 3D objects that cannot be captured entirely in-focus, multiple images SHOULD be captured (see below)   
 
 **Composition**
 - All items MUST include at least one full-colour or greyscale image of the complete object to enable visual identification. It MUST have the following characteristics: 
   - The image MUST have a sufficient clear border/margin to demonstrate to users that the entire item has been captured
   - The item MUST occupy at least 90% of the image in at least one direction. This allows for long-thin objects
   - The item MUST be captured against a neutral background that makes the edges of the item easily discernible
+- The complete object image SHOULD include a ruler or other metric device to give an indication of size
 - These composition requirements are relaxed for any additional images of an object 
 
 **Additional Images***
@@ -298,11 +306,16 @@ verify compliance, with such standards, rendering them moot.
 - Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically
 - For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap
 - Additional images of the object may OPTIONALLY be included where they add useful information, *e.g.* picturing an object its wider context, or hyperspectral or x-ray imaging
+  - Such images need not be compliant with the standards set out here   
 - When additional forms of reproduction are employed, selection documentation MUST be provided to indicate why and how.    
 
 ### Guidelines
 
 These specifications are based on the National Archives’ “[Guidance on techniques for digitising documents and other materials](https://cdn.nationalarchives.gov.uk/documents/information-management/digitisation-at-the-national-archives.pdf)” which provide a good balance of detail vs practicality. The  Guidance document not only defines quality standards but provides useful guidance for a complete digitisation workflow, including handling guidance, metadata, and code recipes to create conformant [JPEG 2000](https://www.iso.org/standard/87632.html) files and validate them.
+
+While designed for archival rather than research purposes, the US [Federal Agencies Digital Guidelines Initiative (FADGI)](https://www.digitizationguidelines.gov/), provides a wide range useful guidelines. However, they can be over-prescriptive and thus need to be approached critically. 
+
+For colour reproduction, [ISO 19264](https://www.iso.org/standard/79172.html) provides a process for analysing imaging systems while the [Metamorfoze](https://www.metamorfoze.nl/english/english) provides a detailed colour workflow for paper-based objects. However, both are based on print reproduction assumptions, and rely on the the analysis of areal colour calibration targets and thus do not address the effects on colour detail introduced into the imaging process by lens aberrations, diffraction and demosaicing algorithms. For precise colour information, hyperspectral imaging is recommended.  
 
 ## Preservation
 
@@ -325,7 +338,7 @@ File formats
 ### Standard
 
 **Documentaion**
-- N-RICH compliant documentation such as selection policies MUST use one of the following file formats:
+- N-RICH compliant documentation such as selection policies MUST use one of the following file formats (drawn from the [International Comparison of Recommended File Formats](https://openpreservation.org/resources/member-groups/international-comparison-of-recommended-file-formats/) that analyses file format recommendations for multiple international memory organisations):
   - PDF/A: Specifically, PDF/A-1 ([ISO 19005-1](https://www.iso.org/standard/38920.html)) or PDF/A-2 ([ISO 19005-2](https://www.iso.org/standard/50655.html))
   - [UTF-8 plaintext](https://www.w3schools.com/charsets/ref_html_utf8.asp)
   - [Markdown](https://www.markdownguide.org/)
@@ -343,9 +356,8 @@ File formats
   - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
 - Digitised images MUST be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
 - Digitised objects MUST be described online by a IIIF V2.1+ presentation API manifest.
-- When the URL to the IIIF manifest is invoked, it MUST return the manifest loaded into a IIIF viewer.
 - The URL to the IIIF manifest MUST be linked in the *references* element of the object metadata 
-
+- If HDR, high colour depth or wide gamut colourspace approaches are employed, 24-bit sRGB versions of the images SHOULD also be made available for easy rendering     
 
     
 
