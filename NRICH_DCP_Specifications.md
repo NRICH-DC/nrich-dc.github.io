@@ -130,7 +130,7 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | :--- | :--- |
 | dc:source* | MUST be present, provided a relevant record exists online. MUST be a URL link to the original native metadata record for the digital asset, or, if not available, the physical artefact |
 | dcterms:references* | MUST be present, provided the digital asset exists online. MUST be a URL referencing a IIIF manifest |
-| dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy |
+| dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy. SHOULD be a machine-readable license encoded using [Open Digital Rights Language](https://www.w3.org/TR/odrl-model/)|
 | dcterms:rightsHolder | MUST be present, SHOULD use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
 | dc:format | MUST be present, provided the digital asset is available online, and SHOULD use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
 | dc:identifier* | MUST be present and include at least one persistent identifier |
@@ -166,13 +166,7 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | [Reproduction creator](https://collectionstrust.org.uk/resource/reproduction-creator/) |  |
 | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | [Reproduction date](https://collectionstrust.org.uk/resource/reproduction-date/) |  |
 
-
-
-
-
 **LinkedArt Mapping**
-
-
 
 | **Metadata type** | **Dublin Core** | **Linked Art mapping** | **Notes** |
 | :---: | :---: | :---: | :---: |
@@ -225,8 +219,6 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:WebResource<br> - dc:publisher |  |
 | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | edm:WebResource<br> - dcterms:issued |  |
 
-
-
 Note: for the EDM to connect the artefact and digital asset metadata, an aggregation class is needed with the following set of properties
 
 | **Dublin Core** | **EDM** | **Notes** |
@@ -237,8 +229,6 @@ Note: for the EDM to connect the artefact and digital asset metadata, an aggrega
 | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:dataProvider | The name of the data provider for the artefact. This doesn’t directly relate to the N-RICH data standard, but would be relevant if using the EDM as there would need to be an organisation ID on Europeana for any organisation using EDM. |
 | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:provider | If there is a third party, ie the Museum Data Service, then their Europeana organisation ID is noted here. |
 | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:rights |  |
-
-
 
 **Other Mappings**
 
@@ -261,11 +251,12 @@ The DC-based instantiation of the specification includes provision for a limited
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
 - [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that can be useful where open licensing is not be possible or desirable.
+- A selection of common licenses encoded in machine-readable form using ODRL has been produced by the [Ontology Engineering Group at Universidad Politécnica de Madrid](https://rdflicense.linkeddata.es/)
 
 ## Reproduction
 
 This section focuses on minimum quality guidelines for 2D imaging materials. While it is possible to go into considerable detail on quality standards, many organisations will lack the technical capacity to conform to, or
-verify compliance, with such standards, rendering them moot.
+verify compliance, with such standards, rendering them moot. The aim is to identify 
 
 ### Standard
 
@@ -288,7 +279,8 @@ verify compliance, with such standards, rendering them moot.
   - 35mm transparencies at a minimum 4000 DPI
 - For documents or other objects imaged on film, images MUST correspond to resolution equivalent to at least 300 DPI for the original objects (although limitations of the original image capture may mean that the effective resolution is rather lower)
 - For larger objects, correspondingly, lower resolution imaging is permissible to capture a whole-object image.
-  - Objects with higher levels of detail SHOULD be imaged at a resolution sufficient to capture the detail, 
+  - Objects with higher levels of detail SHOULD be imaged at a resolution sufficient to capture the detail. The minimum feature size SHOULD correspond two or more pixels in the final image.
+  - If fine detail is restricted to parts of an object, imaging the entire object at increased resolution is OPTIONAL 
 - Flat objects MUST be in focus across the entire object
 -   For 3D objects that cannot be captured entirely in-focus, multiple images SHOULD be captured (see below)   
 
@@ -297,11 +289,13 @@ verify compliance, with such standards, rendering them moot.
   - The image MUST have a sufficient clear border/margin to demonstrate to users that the entire item has been captured
   - The item MUST occupy at least 90% of the image in at least one direction. This allows for long-thin objects
   - The item MUST be captured against a neutral background that makes the edges of the item easily discernible
+  - The image SHOULD have less than 1% distortion from rectilinear. Distortion correction may be used but it MUST NOT drop the image below the resolution standard.  
 - The complete object image SHOULD include a ruler or other metric device to give an indication of size
 - These composition requirements are relaxed for any additional images of an object 
 
 **Additional Images***
-- Items comprising multiple parts (e.g. pages in a book) SHOULD include at least one image of each significant part   
+- Items comprising multiple parts (e.g. pages in a book) SHOULD include at least one image of each significant part
+  - These images SHOULD conform to the composition requirements for the whole object image    
 - Items with fine details of importance SHOULD include close-up images of those details
 - Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically
 - For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap
