@@ -129,7 +129,7 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | **DC**  | **Notes** |
 | :--- | :--- |
 | dc:source* | MUST be present, provided a relevant record exists online. MUST be a URL link to the original native metadata record for the digital asset, or, if not available, the physical artefact |
-| dcterms:references* | MUST be present, provided the digital asset exists online. MUST be a URL referencing a IIIF manifest |
+| dcterms:references* | MUST be present, provided the digital asset exists online. SHOULD be a URL referencing a IIIF manifest and, if not, MUST be a URL referencing a ZIP file which contains the images (see the [Access](#access) section for more detail)  |
 | dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy. SHOULD be a machine-readable license encoded using [Open Digital Rights Language](https://www.w3.org/TR/odrl-model/)|
 | dcterms:rightsHolder | MUST be present, SHOULD use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
 | dc:format | MUST be present, provided the digital asset is available online, and SHOULD use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
@@ -331,28 +331,48 @@ File formats
 
 ### Standard
 
-**Documentaion**
+**Packaging**
+- Metadata, images and other digitised formats SHOULD be made available via API as detailed below (OAI-PMH for metadata and IIIF for images, 3D and time-based media)
+- If this is not possible, the files must be made available as downloadable packages at a URL that can be accessed by the N-RICH infrastructure. Packages MUST conform to the following requirements:
+  - Packages MUST be in ZIP format compliant with [ISO 21320-1:2015](https://www.iso.org/standard/60101.html)
+  - Packages MUST contain a text manifest of the contents of the zip file, excluding the manifest itself. The name of the manifest file MUST be *manifest_yyyymmdd.txt* where *yyyymmdd* corresponds to the date of publication of the package.
+  - The inventory MUST only contain lines of the following format: *path/filename.ext : description* where:
+    - *path* identifies a folder in the package (which may be blank)
+    - *filename.ext* identifies a file
+    - *description* is a brief, one-line textual description of the file
+    - each *path/filename.ext* MUST occur only once in the manifest
+    - there MUST be an entry for every file in the package, except the manifest itself
+  - Besides the manifest, a metadata package MUST only contain files that conform to the metadata requirements in this specification
+  - Besides the manifest, an image package MUST only contain files that conform to the image requirements in this specification
+
+**Documentation**
 - N-RICH compliant documentation such as selection policies MUST use one of the following file formats (drawn from the [International Comparison of Recommended File Formats](https://openpreservation.org/resources/member-groups/international-comparison-of-recommended-file-formats/) that analyses file format recommendations for multiple international memory organisations):
   - PDF/A: Specifically, PDF/A-1 ([ISO 19005-1](https://www.iso.org/standard/38920.html)) or PDF/A-2 ([ISO 19005-2](https://www.iso.org/standard/50655.html))
+  - EPUB/A [ISO 22424:2026](https://www.iso.org/standard/87780.html) 
   - [UTF-8 plaintext](https://www.w3schools.com/charsets/ref_html_utf8.asp)
   - [Markdown](https://www.markdownguide.org/)
   - [TeX](https://en.wikipedia.org/wiki/TeX)
+- Documentation files MUST be made available at a URL that can be referenced in metadata records
  
 **Metadata**
 - Metadata (whether Dublin Core, EDM or LinkedArt) MUST be published using one of the following Linked-Data file formats:
   - [RDF-XML](https://www.w3.org/TR/rdf12-xml/)
   - [JSON-LD](https://json-ld.org/)
 - Metadata SHOULD be available for harvest via [OAI-PMH](https://www.openarchives.org/pmh/)
+  - If not, metadata files should be made available as a downloadable ZIP package at an organisational or collection level 
 - Collection holders can OPTIONALLY harvest metadata back from the N-RICH Infrastructure via OAI-PMH to take advantage of enrichments made by researchers and other third parties, incorporating the additional information into their collection management or cataloguing systems.
 
 **Images**
-- Objects (both physical and digital) and their metadata MUST be referenceable and accessible via persistent identifiers.
-  - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
-- Digitised images MUST be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
-- Digitised objects MUST be described online by a IIIF V2.1+ presentation API manifest.
-- The URL to the IIIF manifest MUST be linked in the *references* element of the object metadata 
+- Digitised images SHOULD be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
+  - If the images are available via IIIF, digital assets MUST be described online by a IIIF V2.1+ Presentation API manifest
+  - The URL to the IIIF manifest, if it exists, MUST be linked in the *references* element of the object metadata
+- If digitised images exist and are not published via IIIF they MUST be made available as downloadable packages as detailed [above](#packaging)
+  - Image packages MUST be created at the artefact level (N-RICH can then use the package contexts and text manifest to create a default IIIF delivery of the asset)
+  - The URL to the image package, if it exists, MUST be linked in the *references* element of the object metadata   
 - If HDR, high colour depth or wide gamut colourspace approaches are employed, 24-bit sRGB versions of the images SHOULD also be made available for easy rendering     
 
-    
+**Persistent Identifiers**    
+- Metadata records for artefacts and digital assets, and the digital assets themselves, SHOULD be referenceable and accessible via persistent identifiers.
+  - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
 
 
