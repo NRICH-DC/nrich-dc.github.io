@@ -129,8 +129,8 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | **DC**  | **Notes** |
 | :--- | :--- |
 | dc:source* | MUST be present, provided a relevant record exists online. MUST be a URL link to the original native metadata record for the digital asset, or, if not available, the physical artefact |
-| dcterms:references* | MUST be present, provided the digital asset exists online. MUST be a URL referencing a IIIF manifest |
-| dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy |
+| dcterms:references* | MUST be present, provided the digital asset exists online. SHOULD be a URL referencing a IIIF manifest and, if not, MUST be a URL referencing a ZIP file which contains the images (see the [Access](#access) section for more detail)  |
+| dcterms:license* | MUST be present, MUST be compliant with UKRI Research Data Policy. SHOULD be a machine-readable license encoded using [Open Digital Rights Language](https://www.w3.org/TR/odrl-model/)|
 | dcterms:rightsHolder | MUST be present, SHOULD use [Research Organisation identifier](https://ror.org/), ISNI etc.| 
 | dc:format | MUST be present, provided the digital asset is available online, and SHOULD use ([MIME Type](http://www.iana.org/assignments/media-types/)) |
 | dc:identifier* | MUST be present and include at least one persistent identifier |
@@ -166,13 +166,7 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | [Reproduction creator](https://collectionstrust.org.uk/resource/reproduction-creator/) |  |
 | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | [Reproduction date](https://collectionstrust.org.uk/resource/reproduction-date/) |  |
 
-
-
-
-
 **LinkedArt Mapping**
-
-
 
 | **Metadata type** | **Dublin Core** | **Linked Art mapping** | **Notes** |
 | :---: | :---: | :---: | :---: |
@@ -225,8 +219,6 @@ This specification allows for the use of the Europeana Data Model and LinkedArt 
 | Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:WebResource<br> - dc:publisher |  |
 | Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | edm:WebResource<br> - dcterms:issued |  |
 
-
-
 Note: for the EDM to connect the artefact and digital asset metadata, an aggregation class is needed with the following set of properties
 
 | **Dublin Core** | **EDM** | **Notes** |
@@ -238,17 +230,15 @@ Note: for the EDM to connect the artefact and digital asset metadata, an aggrega
 | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:provider | If there is a third party, ie the Museum Data Service, then their Europeana organisation ID is noted here. |
 | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:rights |  |
 
-
-
 **Other Mappings**
 
 Other useful mappings have already been published elsewhere, although they are much more detailed than required by this specification. 
 - Europeana have published a [Mapping from MARC to EDM](https://pro.europeana.eu/files/Europeana_Professional/EuropeanaTech/EuropeanaTech_taskforces/Mapping_Refinement_Extension/Case_studies/Polymath/Mapping%20EDM%20explanations.doc).
 - Archives Portal Europe have published a [Mapping from ISAD(G) to EDM](https://www.archivesportaleurope.net/uploads/files/2023_ISAD(G)2EDM.pdf).
 
-### OPTIONAL Event Metadata
+### OPTIONAL Additional Event Metadata
 
-- EDM and LinkedArt both support an event based approach to metadata (LinkedArt uses the term "Activity"). Collection holders publishing metadata using these formats can include arbitrary additional event-based metadata. This mechanism allows the expression of complex narratives around digital objects covering history, provenance and cultural impact.   
+The DC-based instantiation of the specification includes provision for a limited amount of basic event information (creation and publication). EDM and LinkedArt both support a richer event based approach to metadata (LinkedArt uses the term "Activity"). Collection holders publishing metadata using these formats can include arbitrary additional event-based metadata. This mechanism allows the expression of complex narratives around digital objects covering history, provenance and cultural impact.   
 - Events/activities MUST conform to the same requirements as other metadata:
   - Times/Dates MUST use [ISO8601](https://www.iso.org/standard/70908.html) with EDTF
   - Locations MUST use one of [ISO 6709](https://en.wikipedia.org/wiki/ISO_6709) (geospatial coordinates), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity.
@@ -261,48 +251,65 @@ Other useful mappings have already been published elsewhere, although they are m
   - Resources such [Early Modern Letters Online](https://emlo.bodleian.ox.ac.uk/) demonstrate the significant research value of a suitably structured metadata catalogue even in the absence of digitised surrogates.
 - Converting from plaintext metadata in the *baseline* to the controlled vocabularies and authorities required by *extended* compliance is a non-trivial task. While improving metadata *at source* is an aspirational goal, there is a need for retrospective conversion. Reconciliation and some AI tools can be used to partially automate such as transition.
 - [RightsStatements](https://rightsstatements.org) provides a selection of more cultural heritage licenses that cover cases such as orphaned works or indeterminate copyright status that can be useful where open licensing is not be possible or desirable.
+- A selection of common licenses encoded in machine-readable form using ODRL has been produced by the [Ontology Engineering Group at Universidad Politécnica de Madrid](https://rdflicense.linkeddata.es/)
 
 ## Reproduction
 
 This section focuses on minimum quality guidelines for 2D imaging materials. While it is possible to go into considerable detail on quality standards, many organisations will lack the technical capacity to conform to, or
-verify compliance, with such standards, rendering them moot.
+verify compliance, with such standards, rendering them moot. The aim is to identify 
 
 ### Standard
 
 **Colour**
-- Full colour materials MUST be captured in 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile.
+- Full colour materials MUST be captured in at least 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile 
+  - Use of High Dynamic Range (HDR) or high bits-per-colour imaging, and wider GAMUT colour spaces is OPTIONAL, for research purposes hyperspectral imaging provides more accurate true colour information   
 - Microfilm and other monochrome materials can OPTIONALLY be captured in 8-bit grayscale using the Enumerated greyscale colourspace profile.
 - Full-colour images SHOULD aim for daylight white balance (5000-6000K colour temperature)
-- Ideally, images SHOULD be created using a lossless file format (see Preservation section below for more details)
+- Full-colour image series SHOULD include a colour calibration target such as [IT8](https://www.iso.org/standard/84133.html) or [ColorChecker](https://calibrite.com/) in at least one image
+  - An image series it a set of images of an object taken at one time with the same lighting and camera settings 
+  - These targets are aimed at print reproduction
+- Images SHOULD be created using a lossless file format (see Preservation section below for more details)
 
 **Resolution**
-- Images MUST be a minimum of 4.5 megapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together 
-- Material between A5 and A3 in size MUST be captured at a minimum of 300 DPI, giving images between 4.5 and 17.5 megapixels. 
-- Smaller objects MUST be imaged at an appropriately higher resolution to give a similar final image size, e.g.:
+- Images MUST be a minimum of 4.5 megapixels. There is no maximum, although very large images can be composed of smaller images tiled or stitched together
+  - Best practice images SHOULD be at least 16 megapixels  
+- Material between 25cm and 50cm in the longest dimension in size MUST be captured at a minimum of 300 DPI relative to the original object, giving images between 4.5 and 17.5 megapixels. In document terms this corresponds to A3-A5 paper sizes.  
+- Smaller objects MUST be imaged at an appropriately higher resolution to give a similar sized final image size, e.g.:
   - 6x4 inch photographs at a minimum of 600 DPI
   - 35mm transparencies at a minimum 4000 DPI
-- For documents imaged on film, images SHOULD correspond to resolution equivalent to at least 300 DPI for the original document
-- For larger objects, correspondingly, lower resolution imaging is permissible.
-- Objects with levels of detail SHOULD be imaged at a higher resolution sufficient to capture the detail.
+- For documents or other objects imaged on film, images MUST correspond to resolution equivalent to at least 300 DPI for the original objects (although limitations of the original image capture may mean that the effective resolution is rather lower)
+- For larger objects, correspondingly, lower resolution imaging is permissible to capture a whole-object image.
+  - Objects with higher levels of detail SHOULD be imaged at a resolution sufficient to capture the detail. The minimum feature size SHOULD correspond two or more pixels in the final image.
+  - If fine detail is restricted to parts of an object, imaging the entire object at increased resolution is OPTIONAL 
+- Flat objects MUST be in focus across the entire object
+-   For 3D objects that cannot be captured entirely in-focus, multiple images SHOULD be captured (see below)   
 
 **Composition**
 - All items MUST include at least one full-colour or greyscale image of the complete object to enable visual identification. It MUST have the following characteristics: 
   - The image MUST have a sufficient clear border/margin to demonstrate to users that the entire item has been captured
   - The item MUST occupy at least 90% of the image in at least one direction. This allows for long-thin objects
   - The item MUST be captured against a neutral background that makes the edges of the item easily discernible
+  - The image SHOULD have less than 1% distortion from rectilinear. Distortion correction may be used but it MUST NOT drop the image below the resolution standard.  
+- The complete object image SHOULD include a ruler or other metric device to give an indication of size
 - These composition requirements are relaxed for any additional images of an object 
 
 **Additional Images***
-- Items comprising multiple parts (e.g. pages in a book) SHOULD include at least one image of each significant part   
+- Items comprising multiple parts (e.g. pages in a book) SHOULD include at least one image of each significant part
+  - These images SHOULD conform to the composition requirements for the whole object image    
 - Items with fine details of importance SHOULD include close-up images of those details
 - Large, detailed objects can require multiple images tiled together to provide an effective reproduction. In this case, there MUST be sufficient overlap between adjacent images (>10%) to allow images to be effectively stitched together programmatically
 - For 2D imaging covering 3D objects, sufficient images MUST be captured to convey a reasonable impression of the entire object. Shots from different angles or with differing lighting cannot be easily stitched together and so need not overlap
 - Additional images of the object may OPTIONALLY be included where they add useful information, *e.g.* picturing an object its wider context, or hyperspectral or x-ray imaging
+  - Such images need not be compliant with the standards set out here   
 - When additional forms of reproduction are employed, selection documentation MUST be provided to indicate why and how.    
 
 ### Guidelines
 
 These specifications are based on the National Archives’ “[Guidance on techniques for digitising documents and other materials](https://cdn.nationalarchives.gov.uk/documents/information-management/digitisation-at-the-national-archives.pdf)” which provide a good balance of detail vs practicality. The  Guidance document not only defines quality standards but provides useful guidance for a complete digitisation workflow, including handling guidance, metadata, and code recipes to create conformant [JPEG 2000](https://www.iso.org/standard/87632.html) files and validate them.
+
+While designed for archival rather than research purposes, the US [Federal Agencies Digital Guidelines Initiative (FADGI)](https://www.digitizationguidelines.gov/), provides a wide range useful guidelines. However, they can be over-prescriptive and thus need to be approached critically. 
+
+For colour reproduction, [ISO 19264](https://www.iso.org/standard/79172.html) provides a process for analysing imaging systems while the [Metamorfoze](https://www.metamorfoze.nl/english/english) provides a detailed colour workflow for paper-based objects. However, both are based on print reproduction assumptions, and rely on the the analysis of areal colour calibration targets and thus do not address the effects on colour detail introduced into the imaging process by lens aberrations, diffraction and demosaicing algorithms. For precise colour information, hyperspectral imaging is recommended.  
 
 ## Preservation
 
@@ -324,29 +331,48 @@ File formats
 
 ### Standard
 
-**Documentaion**
-- N-RICH compliant documentation such as selection policies MUST use one of the following file formats:
+**Packaging**
+- Metadata, images and other digitised formats SHOULD be made available via API as detailed below (OAI-PMH for metadata and IIIF for images, 3D and time-based media)
+- If this is not possible, the files must be made available as downloadable packages at a URL that can be accessed by the N-RICH infrastructure. Packages MUST conform to the following requirements:
+  - Packages MUST be in ZIP format compliant with [ISO 21320-1:2015](https://www.iso.org/standard/60101.html)
+  - Packages MUST contain a text manifest of the contents of the zip file, excluding the manifest itself. The name of the manifest file MUST be *manifest_yyyymmdd.txt* where *yyyymmdd* corresponds to the date of publication of the package.
+  - The inventory MUST only contain lines of the following format: *path/filename.ext : description* where:
+    - *path* identifies a folder in the package (which may be blank)
+    - *filename.ext* identifies a file
+    - *description* is a brief, one-line textual description of the file
+    - each *path/filename.ext* MUST occur only once in the manifest
+    - there MUST be an entry for every file in the package, except the manifest itself
+  - Besides the manifest, a metadata package MUST only contain files that conform to the metadata requirements in this specification
+  - Besides the manifest, an image package MUST only contain files that conform to the image requirements in this specification
+
+**Documentation**
+- N-RICH compliant documentation such as selection policies MUST use one of the following file formats (drawn from the [International Comparison of Recommended File Formats](https://openpreservation.org/resources/member-groups/international-comparison-of-recommended-file-formats/) that analyses file format recommendations for multiple international memory organisations):
   - PDF/A: Specifically, PDF/A-1 ([ISO 19005-1](https://www.iso.org/standard/38920.html)) or PDF/A-2 ([ISO 19005-2](https://www.iso.org/standard/50655.html))
+  - EPUB/A [ISO 22424:2026](https://www.iso.org/standard/87780.html) 
   - [UTF-8 plaintext](https://www.w3schools.com/charsets/ref_html_utf8.asp)
   - [Markdown](https://www.markdownguide.org/)
   - [TeX](https://en.wikipedia.org/wiki/TeX)
+- Documentation files MUST be made available at a URL that can be referenced in metadata records
  
 **Metadata**
 - Metadata (whether Dublin Core, EDM or LinkedArt) MUST be published using one of the following Linked-Data file formats:
   - [RDF-XML](https://www.w3.org/TR/rdf12-xml/)
   - [JSON-LD](https://json-ld.org/)
 - Metadata SHOULD be available for harvest via [OAI-PMH](https://www.openarchives.org/pmh/)
+  - If not, metadata files should be made available as a downloadable ZIP package at an organisational or collection level 
 - Collection holders can OPTIONALLY harvest metadata back from the N-RICH Infrastructure via OAI-PMH to take advantage of enrichments made by researchers and other third parties, incorporating the additional information into their collection management or cataloguing systems.
 
 **Images**
-- Objects (both physical and digital) and their metadata MUST be referenceable and accessible via persistent identifiers.
+- Digitised images SHOULD be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
+  - If the images are available via IIIF, digital assets MUST be described online by a IIIF V2.1+ Presentation API manifest
+  - The URL to the IIIF manifest, if it exists, MUST be linked in the *references* element of the object metadata
+- If digitised images exist and are not published via IIIF they MUST be made available as downloadable packages as detailed [above](#packaging)
+  - Image packages MUST be created at the artefact level (N-RICH can then use the package contexts and text manifest to create a default IIIF delivery of the asset)
+  - The URL to the image package, if it exists, MUST be linked in the *references* element of the object metadata   
+- If HDR, high colour depth or wide gamut colourspace approaches are employed, 24-bit sRGB versions of the images SHOULD also be made available for easy rendering     
+
+**Persistent Identifiers**    
+- Metadata records for artefacts and digital assets, and the digital assets themselves, SHOULD be referenceable and accessible via persistent identifiers.
   - [ARK](https://arks.org/) or [DataCite DOI](https://datacite.org/) SHOULD be used since they have provision for resolver services that can handle movement of objects between providers.
-- Digitised images MUST be made available via an [International Image Interoperability Framework](https://iiif.io) V2.1+ image service at compliance level 1 or greater. IIIF services can operate over both JPEG2000 and TIFF images, so are compatible with preservation recommendations.
-- Digitised objects MUST be described online by a IIIF V2.1+ presentation API manifest.
-- When the URL to the IIIF manifest is invoked, it MUST return the manifest loaded into a IIIF viewer.
-- The URL to the IIIF manifest MUST be linked in the *references* element of the object metadata 
-
-
-    
 
 
