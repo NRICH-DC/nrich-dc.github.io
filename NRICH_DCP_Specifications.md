@@ -58,7 +58,7 @@ The specification identifies 3 levels of compliance which map to RFC 2119 termin
 
 ## Selection
 
-### Standard
+### Specification
 
 Transparency around how and why selections decisions have been made is essential
 so that the researchers and the public can understand gap between what is
@@ -99,7 +99,7 @@ are supported.
 
 Note that some fields specifically refer to attributes of the artefacts being digitised which are inherited by the digital assets, while others are unique to the digital assets. This distinction does not apply to born-digital materials, of course. This specification avoids making a distinction between the actual artefacts and more abstract bibliographic entities such as [Works and Manifestations](https://www.ifla.org/wp-content/uploads/2019/05/assets/cataloguing/frbr/frbr.pdf) which apply to specific types of material. Since the specification provides for linking to native metadata, this information can still be exposed and explored if required.
 
-### Standard
+### Specification
 
 - Organisations will usually keep metadata or documentation in native formats depending on their internal systems or needs. If these records are available online they MUST be linked in the metadata using *related* or *source*
 - Standardised formats, controlled vocabularies or authoritative references SHOULD be used in preference to plaintext where this is indicated in parentheses.
@@ -115,8 +115,8 @@ Note that some fields specifically refer to attributes of the artefacts being d
 | dc:description | MUST be present, plaintext |
 | dc:type* | MUST be present, plain text keywords or SHOULD use a controlled vocabulary such as [DCMI Type Vocabulary](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/#section-7)) |
 | dc:identifier | MUST be present |
-| dc:creator* | MUST be present, plaintext names or SHOULD use authority references such as [ISNI](https://isni.org/)/Wikipedia |
-| dc:contributor* | MUST be present, if required, plaintext names or SHOULD use authority references/Wikipedia (as with *creator*) | 
+| dc:creator* | MUST be present, plaintext names or SHOULD use authority references such as [ISNI](https://isni.org/)/Wikidata |
+| dc:contributor* | MUST be present, if required, plaintext names or SHOULD use authority references/Wikidata (as with *creator*) | 
 | dcterms:created | MUST be present, SHOULD use ([ISO8601](https://www.iso.org/standard/70908.html) including EDTF) |
 | dc:subject* | MUST be present, SHOULD use controlled vocabularies such as ([LCSH](https://www.loc.gov/aba/publications/FreeLCSH/freelcsh.html)) or [Social History and Industrial Classification](https://shcg.org.uk/resource/shic/)| 
 | dcterms:spatial | MUST be present for maps and similar materials, SHOULD use ([ISO 6709](https://en.wikipedia.org/wiki/ISO_6709), [ISO 3166](https://www.iso.org/iso-3166-country-codes.html) (country codes), a [GeoNames](https://www.geonames.org/) URL or a Wikidata URL referencing for a geopolitical entity |
@@ -230,6 +230,79 @@ Note: for the EDM to connect the artefact and digital asset metadata, an aggrega
 | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | edm:provider | If there is a third party, ie the Museum Data Service, then their Europeana organisation ID is noted here. |
 | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | edm:rights |  |
 
+
+**ISAD(G) & EAD mapping**
+
+It is worth noting that ISAD(G) allows for all of the baseline properties to be addressed, but is often recorded in narrative form, with multiple DC properties being recorded in one or two ISAD(G) fields. 
+
+
+| **Metadata type** | **Dublin Core** | **ISAD(G) mapping** | **Notes** |
+| :---: | :---: | :---: | :---: |
+| Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | 3.1.2 Title |  |
+| Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | 3.1.1. Reference Code(s) |  |
+| Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | 3.3.1 Scope and content |  |
+| Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | 3.1.4 Level of description | This doesn’t fit entirely well, but archival descriptions do not provide ‘artefact types’ so, here, we propose the type is the level of description the archival record is referring to (fond, series, file, item) |
+| Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | 3.2.1 Name of creator |  |
+| Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | 3.2.1 Name of creator | Name of creator in ISAD(G) allows for multiple types of role in creation.  |
+| Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | 3.1.3 Dates | Multiple dates are allowed in ISAD(G) and the type of date should be recorded – here it would be ‘created’ |
+| Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | 3.3.1 Scope and content | The subject matter of the archival record being described will usually feature in Scope and Content but as part of a wider narrative. |
+| Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | 3.3.1 Scope and content | The spatial / geographical associations of the archival record being described will usually feature in Scope and Content but as part of a wider narrative. |
+| Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | 3.1.3 Dates | Multiple dates are allowed in ISAD(G) and the type of date should be recorded |
+| Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | 3.4.3 Language/scripts of material |  |
+| Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | 3.1.5 Extent and medium | This is a mixture of size and material type but is an appropriate Baseline mapping. |
+| Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | 3.2.3 Archival history |  |
+| Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | 3.5.2 Existence and location of copies | This is a recorded at the archival record level and points to where the digital assets are |
+| Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | 3.4.2 Conditions governing reproduction |  |
+
+EAD is a machine-readable encoding of ISAD(G). Most archival systems can export their ISAD(G) compliant data as EAD.  The EAD format allows for more specific encodings of dates, languages and things like material which would support archival catalogues meeting the Extended data spec level. 
+
+
+| **Metadata type** | **Dublin Core** | **EAD** **mapping** | **Notes** |
+| :---: | :---: | :---: | :---: |
+| Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | unittitle |  |
+| Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | unitid |  |
+| Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | scopecontent |  |
+| Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | archdesc level= <br> - c level=  | To draw out the type of archival record being described, EAD uses two forms. If a whole archival hierarchy is being described, it’ll start with archdesc level= [insert the top level of description that is being represented].<br>After that, lower levels of the hierarchy are expressed with c level=  - for example c level=”item” |
+| Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | origination |  |
+| Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | origination |  |
+| Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | unitdate |  |
+| Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | scopecontent |  |
+| Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | scopecontent |  |
+| Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | unitdate |  |
+| Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | langmaterial | langmaterial works for Baseline, but for Extended, EAD also enables the use of langcode within langmaterial so the ISO 639-2b language code can be used. |
+| Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | physdesc | physdesc will provide a lot of information in a narrative form, and should provide Baseline level compliance. However, at an Extended level, EAD also allows for physdescstructured which then supports materialtype to be defined specifically. |
+| Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | custodhist |  |
+| Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | altformavail |  |
+| Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | userestrict |  |
+
+**MARC 21**
+
+
+| **Metadata type** | **Dublin Core** | **MARC** **mapping** | **Notes** |
+| :---: | :---: | :---: | :---: |
+| Artefact | [title](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/title/) | 130, 245, 246 |  |
+| Artefact | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/elements11/identifier/) | 852 |  |
+| Artefact | [description](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/description/) | 520 |  |
+| Artefact | [type](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/type/) | Leader06; Leader07; 655 |  |
+| Artefact | [creator](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/creator/) | 100; 110; 111; 700; 710; 711 | 100, 110 and 111 refer to the main creator and 700, 710 and 711 allows for additional creators, like co-authors, to be incorporated. |
+| Artefact | [contributor](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/contributor/) | 700; 710; 711 | 700; 710 and 711 can be used in creator as secondary named people or organisations as creators but can also be used as general contributors. |
+| Artefact | [created](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/created/) | 260; 264; 388 |  |
+| Artefact | [subject](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/subject/) | 050; 080; 082; 600; 610; 611; 630; 650; 653 | There are many different type of subject fields across MARC 21. |
+| Artefact | [spatial](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/spatial/) | 651; 662; 751; 752 |  |
+| Artefact | [temporal](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/temporal/) | 045; 033; 648 |  |
+| Artefact | [language](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/language/) | 008/35-37; 041 | 008/35-37 is the main language, whilst 041 refers to additional languages |
+| Artefact | [medium](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/medium/) | 340 |  |
+| Artefact | [provenance](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/provenance/) | 561; 541 | Ownership history alongside immediate source of acquisition |
+| Digital asset | [source](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/source/) | 856 42 $u |  |
+| Digital asset | [references](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/references/) | 856 |  |
+| Digital asset | [license](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/license/) | 540 $c |  |
+| Digital asset | [rightsHolder](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/rightsHolder/) | 540 $d |  |
+| Digital asset | [format](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/format/) | 856 41 |  |
+| Digital asset | [identifier](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/identifier/) | 856 41 $g; 035 ## $3 $a | 856 41 $g will refer to a formal PID and 035 ## $3 $a refers more to a system ID or file name |
+| Digital asset | [publisher](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/publisher/) | 710 $3 $a |   |
+| Digital asset | [issued](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/terms/issued/) | 533 |  |
+
+
 **Other Mappings**
 
 Other useful mappings have already been published elsewhere, although they are much more detailed than required by this specification. 
@@ -258,7 +331,7 @@ The DC-based instantiation of the specification includes provision for a limited
 This section focuses on minimum quality guidelines for 2D imaging materials. While it is possible to go into considerable detail on quality standards, many organisations will lack the technical capacity to conform to, or
 verify compliance, with such standards, rendering them moot. The aim is to identify 
 
-### Standard
+### Specification
 
 **Colour**
 - Full colour materials MUST be captured in at least 24-bit colour (8-bit per colour, 16 Million colours), and SHOULD use the [Enumerated sRGB](https://webstore.iec.ch/en/publication/6169) colourspace profile 
@@ -315,7 +388,7 @@ For colour reproduction, [ISO 19264](https://www.iso.org/standard/79172.html) pr
 
 The specification leverages existing digital preservation practice and certification rather than creating additional requirements.
 
-### Standard
+### Specification
 
 - Materials SHOULD be archived in a [CoreTrustSeal](https://www.coretrustseal.org/) certified repository or service.
 - Digitised material SHOULD be archived in a format that is suitable for long-term preservation. For 2D imaged materials, lossless formats such as [TIFF](https://www.iso.org/standard/34342.html) or uncompressed JPEG2000 are acceptable.
@@ -329,7 +402,7 @@ File formats
 
 ## Access
 
-### Standard
+### Specification
 
 **Packaging**
 - Metadata, images and other digitised formats SHOULD be made available via API as detailed below (OAI-PMH for metadata and IIIF for images, 3D and time-based media)
